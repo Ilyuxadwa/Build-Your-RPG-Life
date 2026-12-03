@@ -1,174 +1,254 @@
-from datetime import date
+from datetime import date, datetime
+import copy
 
-import utils
+import content
+import goals
 import info
+import utils
+from goals import AmountGoal, TimeGoal, DailyGoal, WeeklyGoal, CustomGoal
 from player import Player
+from register_manager import Registration
+from tasks import ActionTask, AmountTask
 from user import User
-import register_manager
 
 
 
 # ---------- App context ----------
 
-current_path = ""
-last_completed = {}
-active_goal_time_refs = []
-open_goal = None
+tasks = {}                  # category -> ... -> task id -> Task, parsed from content/tasks
+achievements = {}           # achievement id -> Achievement
+achievement_progress = {}   # achievement id -> times its task was done
 
-tasks = {}
-tasks_cooldown = {}
-
-action_goals = []
+action_goals = []           # goal templates available for the user's role and status
 amount_goals = []
 time_goals = []
 
-achievements = {}
-achievement_progress = {}
-
-water_history = {}
-sleep_history = {}
+water_history = {}          # ISO date -> ml drunk
+sleep_history = {}          # ISO date -> minutes slept
 
 player = None
+registration = Registration()   # filled page by page during registration
+
+current_path = ""           # "category/.../task_id" of the open tasks node, "" is the root
+open_goal = None            # period goal shown on the goal page
+last_completed = {}         # stat -> change, shown on the completement page
 
 
 
-# ---------- Start everything ----------
-
-def start_parser():
-    global tasks
-    global achievements
-    tasks = utils.parse_tasks()
-    achievements = utils.parse_achievements()
-
+# ---------- Start ----------
 
 async def start(app):
-    global player, water_history, sleep_history, achievement_progress
+    global tasks, achievements, achievement_progress, player, water_history, sleep_history
     global action_goals, amount_goals, time_goals
 
-    registered = await app.load("registered")
-    require_new_fields = utils.check_registration(await app.load("registered_version"))
+    tasks = content.parse_tasks()
+    achievements = content.parse_achievements()
 
-    if registered and not require_new_fields:
-        user_data = utils.get_dict(await app.load("reg_data"))
-
-        raw_daily_goals = utils.get_dict(await app.load("daily_goals"))
-        raw_weekly_goals = utils.get_dict(await app.load("weekly_goals"))
-        raw_custom_goals = utils.get_dict(await app.load("custom_goals"))
-        raw_active_goals = utils.get_dict(await app.load("active_goals"))
-
-        raw_achievements_progress = utils.get_dict(await app.load("achievements_progress"))
-        if raw_achievements_progress:
-            achievement_progress = raw_achievements_progress.get("progress", {})
-            gained_achievements = raw_achievements_progress.get("completed", [])
-        else:
-            achievement_progress = {}
-            gained_achievements = []
-
-        user = User(user_data["name"], date.fromisoformat(user_data["birthday"]), user_data["role"], user_data["status"], user_data["weight"], user_data["height"], user_data["gender"], user_data["lifestyle_activeness"], user_data["preferences"], user_data["skills"], water_history, sleep_history)
-
-        action_goals, amount_goals, time_goals = utils.parse_goals(user.role, user.status)
-
-        daily_goals, weekly_goals, custom_goals = utils.load_goals_progress(raw_active_goals, raw_daily_goals, raw_weekly_goals, raw_custom_goals, action_goals, amount_goals, time_goals, user)
-
-        stats = utils.get_dict(await app.load("statistics"))
-        if not stats:
-            stats = utils.get_initial_stats()
-
-        player = Player(user, daily_goals, weekly_goals, custom_goals, gained_achievements)
-
-        raw_water_history = utils.get_dict(await app.load("water_history"))
-        water_history = raw_water_history if raw_water_history else {}
-
-        raw_sleep_history = utils.get_dict(await app.load("sleep_history"))
-        sleep_history = raw_sleep_history if raw_sleep_history else {}
-
-        changed = utils.check_and_reset_goals(player, user)
-        if changed:
-            await save_goals(app)
-        utils.refresh_system_goal_targets(player, user)
-        
-        player.start(stats)
-
-        app.navigate("main_page")
-        
-    elif registered and require_new_fields:
-        app.navigate("register_1")
-        
-    else:
+    if not await app.load("registered"):
         await app.save("registered", False)
         app.navigate("register_1")
+        return
+    if utils.check_registration(await app.load("registered_version")):
+        app.navigate("register_1")
+        return
+
+    # Histories are loaded first, so the user is created with the real ones
+    water_history = utils.get_dict(await app.load("water_history"))
+    sleep_history = utils.get_dict(await app.load("sleep_history"))
+
+    user_data = utils.get_dict(await app.load("reg_data"))
+    user = User(user_data["name"], date.fromisoformat(user_data["birthday"]), user_data["role"], user_data["status"],
+                user_data["weight"], user_data["height"], user_data["gender"], user_data["lifestyle_activeness"],
+                user_data["preferences"], user_data["skills"], water_history, sleep_history)
+
+    saved_achievements = utils.get_dict(await app.load("achievements_progress"))
+    achievement_progress = saved_achievements.get("progress", {})
+    gained_achievements = saved_achievements.get("completed", [])
+
+    action_goals, amount_goals, time_goals = content.parse_goals(user.role, user.status)
+    daily_goals, weekly_goals, custom_goals = goals.load_goals_progress(
+        utils.get_dict(await app.load("active_goals")),
+        utils.get_dict(await app.load("daily_goals")),
+        utils.get_dict(await app.load("weekly_goals")),
+        utils.get_dict(await app.load("custom_goals")),
+        action_goals, amount_goals, time_goals, user)
+
+    player = Player(user, daily_goals, weekly_goals, custom_goals, gained_achievements)
+
+    if goals.check_and_reset_goals(player, user):
+        await save_goals(app)
+    goals.refresh_system_goal_targets(player, user)
+
+    player.start(utils.get_dict(await app.load("statistics")) or utils.get_initial_stats())
+    app.navigate("main_page")
 
 
 async def finish_registration(app):
-    user_data = register_manager.finish()
-    await app.save("reg_data", utils.save_dict(user_data))
+    await app.save("reg_data", utils.save_dict(registration.to_user_data()))
     await app.save("registered", True)
     await app.save("registered_version", info.VERSION)
     await start(app)
 
-    
-
-# ---------- Savers ----------
-
-async def save_stats(app):
-    global player
-    await app.save("statistics", utils.save_dict(
-        {
-            "exp": player.experience,
-            "level": player.level,
-            "health": player.health,
-            "creativity": player.creativity,
-            "intelligence": player.intelligence,
-            "social": player.social,
-            "strength": player.strength,
-            "mood": player.mood,
-            "energy": player.energy,
-            "stress": player.stress
-        }
-    ))
 
 
-async def save_goals(app):
-    global player, water_history, sleep_history
+# ---------- Tasks navigation ----------
 
-    d_goals, w_goals, c_goals = utils.save_goals_progress(player.daily_goals, player.weekly_goals, player.custom_goals)
-    active_goals = utils.save_active_goals_progress(player.daily_goals, player.weekly_goals, player.custom_goals)
+def current_node():
+    return content.get_node(current_path, tasks) if current_path else tasks
 
-    water_history = utils.update_water_history(water_history, player)
-    sleep_history = utils.update_sleep_history(sleep_history, player)
 
-    await app.save("daily_goals", utils.save_dict(d_goals))
-    await app.save("weekly_goals", utils.save_dict(w_goals))
-    await app.save("custom_goals", utils.save_dict(c_goals))
-    await app.save("active_goals", utils.save_dict(active_goals))
-    await app.save("water_history", utils.save_dict(water_history))
-    await app.save("sleep_history", utils.save_dict(sleep_history))
+def open_node(key):
+    global current_path
+    current_path = f"{current_path}/{key}" if current_path else key
 
+
+def close_node():
+    global current_path
+    current_path = "/".join(current_path.split("/")[:-1])
+
+
+
+# ---------- Tasks ----------
+
+def complete_task(app, task, value, options):
+    global last_completed
+
+    if isinstance(task, ActionTask):
+        last_completed = player.action_task(task, options)
+        app.page.run_task(check_and_save_achievement, app, current_path)
+    elif isinstance(task, AmountTask):
+        last_completed = player.amount_task(task, value, options)
+    else:
+        last_completed = player.time_task(task, value, options)
+
+    app.page.run_task(save_stats, app)
+
+
+
+# ---------- Goals ----------
+
+def active_goals():
+    return player.daily_goals + player.weekly_goals + player.custom_goals
+
+
+def user_goals():
+    return [period_goal for period_goal in active_goals() if not period_goal.goal.is_system]
+
+
+def goal_templates():
+    return {goal.title: goal for goal in action_goals + amount_goals + time_goals}
+
+
+def complete_goal(app, period_goal, value=""):
+    global last_completed
+
+    result = player.complete_goal(period_goal, value)
+    app.page.run_task(save_goals, app)
+    if result:
+        last_completed = result
+        app.page.run_task(save_stats, app)
+    return result
+
+
+def set_goal_target(goal, target):
+    if target is None:
+        return
+    if isinstance(goal, AmountGoal):
+        goal.target_amount = target
+    elif isinstance(goal, TimeGoal) and goal.user_defined_target:
+        goal.target_duration = utils.parse_time_string(target)
+
+
+def add_goal(app, template, period, target=None, custom_finish=None):
+    if template is None or period is None:
+        return
+    if period == "custom" and custom_finish is None:
+        return
+
+    goal = copy.deepcopy(template)
+    set_goal_target(goal, target)
+
+    if period == "daily":
+        player.daily_goals.append(DailyGoal(goal=goal))
+    elif period == "weekly":
+        player.weekly_goals.append(WeeklyGoal(goal=goal))
+    else:
+        player.custom_goals.append(CustomGoal(goal=goal, assigned_time=datetime.now(), finish_time=custom_finish))
+    app.page.run_task(save_goals, app)
+
+
+def edit_goal(app, period_goal, target=None, custom_finish=None):
+    set_goal_target(period_goal.goal, target)
+    if isinstance(period_goal, CustomGoal) and custom_finish is not None:
+        period_goal.finish_time = custom_finish
+    app.page.run_task(save_goals, app)
+
+
+def delete_goal(app, period_goal):
+    for period_goals in (player.daily_goals, player.weekly_goals, player.custom_goals):
+        period_goals[:] = [g for g in period_goals if g is not period_goal]
+    app.page.run_task(save_goals, app)
+
+
+
+# ---------- Achievements ----------
+
+def achievement_list():
+    # (achievement, reached) pairs, reached ones first
+    reached = [(a, True) for key, a in achievements.items() if key in player.achievements]
+    unreached = [(a, False) for key, a in achievements.items() if key not in player.achievements]
+    return reached + unreached
 
 
 async def check_and_save_achievement(app, task_ref):
-    global player, achievement_progress, achievements
     changed = False
-    for ach_id, ach in achievements.items():
-        if ach.reference_task != task_ref:
-            continue
-        if ach_id in player.achievements:
+    for achievement_id, achievement in achievements.items():
+        if achievement.reference_task != task_ref or achievement_id in player.achievements:
             continue
 
-        achievement_progress[ach_id] = achievement_progress.get(ach_id, 0) + 1
+        achievement_progress[achievement_id] = achievement_progress.get(achievement_id, 0) + 1
         changed = True
-
-        if achievement_progress[ach_id] >= ach.number:
-            player.achievements.append(ach_id)
+        if achievement_progress[achievement_id] >= achievement.number:
+            player.achievements.append(achievement_id)
 
     if changed:
         await save_achievements(app)
 
 
+
+# ---------- Savers ----------
+
+async def save_stats(app):
+    await app.save("statistics", utils.save_dict({
+        "exp": player.experience,
+        "level": player.level,
+        "health": player.health,
+        "creativity": player.creativity,
+        "intelligence": player.intelligence,
+        "social": player.social,
+        "strength": player.strength,
+        "mood": player.mood,
+        "energy": player.energy,
+        "stress": player.stress,
+    }))
+
+
+async def save_goals(app):
+    daily, weekly, custom = goals.save_goals_progress(player.daily_goals, player.weekly_goals, player.custom_goals)
+    active = goals.save_active_goals_progress(player.daily_goals, player.weekly_goals, player.custom_goals)
+    goals.update_water_history(water_history, player)
+    goals.update_sleep_history(sleep_history, player)
+
+    await app.save("daily_goals", utils.save_dict(daily))
+    await app.save("weekly_goals", utils.save_dict(weekly))
+    await app.save("custom_goals", utils.save_dict(custom))
+    await app.save("active_goals", utils.save_dict(active))
+    await app.save("water_history", utils.save_dict(water_history))
+    await app.save("sleep_history", utils.save_dict(sleep_history))
+
+
 async def save_achievements(app):
-    global player, achievement_progress
-    data = {
+    await app.save("achievements_progress", utils.save_dict({
         "progress": achievement_progress,
         "completed": player.achievements,
-    }
-    await app.save("achievements_progress", utils.save_dict(data))
+    }))

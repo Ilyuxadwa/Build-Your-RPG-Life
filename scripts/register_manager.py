@@ -1,77 +1,71 @@
-from datetime import date
+from dataclasses import dataclass, field
+from datetime import date, datetime
 
 
 
-# ---------- Fields ----------
+@dataclass
+class Registration:
 
-name = ""
-birthday = None
-role = ""
-status = ""
+    # ---------- Personal info (page 1) ----------
 
-height = 0
-weight = 0.0
-gender = ""
-
-activeness = 0
-preferences = []
-skills = []
-
-register_date = None
+    name: str = ""
+    birthday: datetime | None = None    # value picked in the date picker
+    role: str = ""
+    status: str = ""
 
 
+    # ---------- Body info (page 2) ----------
 
-# ---------- Setters and getters ----------
-
-def set_first_part(name_input, birthday_input, role_input, status_input):
-    global name, birthday, role, status
-    name = name_input
-    birthday = birthday_input.date().isoformat()
-    role = role_input
-    status = status_input
+    height: float = 0
+    weight: float = 0.0
+    gender: str = ""
 
 
-def get_first_part():
-    return name, birthday, role, status
+    # ---------- Lifestyle (page 3) ----------
+
+    activeness: int = 0     # percent from the activity slider
+    preferences: list = field(default_factory=list)
+    skills: list = field(default_factory=list)
 
 
+    # ---------- Setters ----------
 
-def set_second_part(height_input, weight_input, gender_input):
-    global height, weight, gender
-    height = float(height_input)
-    weight = float(weight_input)
-    gender = gender_input
-
-
-def get_second_part():
-    return height, weight, gender
+    def set_personal_info(self, name, birthday, role, status):
+        self.name = name
+        self.birthday = birthday
+        self.role = role
+        self.status = status
 
 
-
-def set_thirds_part(activeness_input, preferences_input, skills_input):
-    global activeness, preferences, skills
-    activeness = activeness_input
-    preferences = preferences_input
-    skills = skills_input
+    def set_body_info(self, height, weight, gender):
+        self.height = float(height)
+        self.weight = float(weight)
+        self.gender = gender
 
 
-def get_thirds_part():
-    return activeness, preferences, skills
+    def set_lifestyle(self, activeness, preferences, skills):
+        self.activeness = activeness
+        self.preferences = preferences
+        self.skills = skills
 
 
+    def has_body_info(self):
+        return self.height != 0 and self.weight != 0.0 and self.gender != ""
 
-def finish():
-    global name, birthday, role, status, height, weight, gender, preferences, skills
-    return {
-        "name": name,
-        "birthday": birthday,
-        "role": role,
-        "status": status,
-        "height": height,
-        "weight": weight,
-        "gender": gender,
-        "lifestyle_activeness": activeness,
-        "preferences": preferences,
-        "skills": skills,
-        "register_date": date.today().isoformat()
-    }
+
+    # ---------- Result ----------
+
+    def to_user_data(self):
+        return {
+            "name": self.name,
+            "birthday": self.birthday.astimezone().date().isoformat(),
+            "role": self.role,
+            "status": self.status,
+            "height": self.height,
+            "weight": self.weight,
+            "gender": self.gender,
+            "lifestyle_activeness": self.activeness,
+            "preferences": self.preferences,
+            "skills": self.skills,
+            "register_date": date.today().isoformat(),
+        }

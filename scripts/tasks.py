@@ -22,6 +22,7 @@ class Task:
 class ActionTask(Task):
     stats: dict
 
+
 @dataclass
 class AmountTask(Task):
     units: str
@@ -30,6 +31,7 @@ class AmountTask(Task):
     max: int
     amount_inputs_multipliers: dict
     step: float = 1
+
 
 @dataclass
 class TimeTask(Task):

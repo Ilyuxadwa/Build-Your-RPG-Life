@@ -3,10 +3,19 @@ from dataclasses import dataclass
 
 import utils
 from user import User
-from goals import DailyGoal, WeeklyGoal, CustomGoal, ActionGoal, AmountGoal, TimeGoal, GoalStatus
+from goals import DailyGoal, WeeklyGoal, CustomGoal, ActionGoal, AmountGoal, TimeGoal
 from tasks import ActionTask, AmountTask, TimeTask
 
 
+
+# ---------- Stat helpers ----------
+
+def empty_stats():
+    return {"experience": 0, **{stat: 0 for stat in utils.STAT_KEYS}}
+
+
+
+# ---------- Player ----------
 
 @dataclass
 class Player:
@@ -49,38 +58,29 @@ class Player:
             }
 
 
-    
-    def start(self, saved_values):
-            self.level = saved_values["level"]
-            self.experience = saved_values["exp"]
-    
-            self.creativity = saved_values["creativity"]
-            self.intelligence = saved_values["intelligence"]
-            self.social = saved_values["social"]
-            self.strength = saved_values["strength"]
-    
-            self.mood = saved_values["mood"]
-            self.energy = saved_values["energy"]
-            self.stress = saved_values["stress"]
-    
-            self.calculate_multipliers()
-            self.update_health()
+    # ---------- Starting ----------
 
+    def start(self, saved_values):
+        self.level = saved_values["level"]
+        self.experience = saved_values["exp"]
+
+        self.creativity = saved_values["creativity"]
+        self.intelligence = saved_values["intelligence"]
+        self.social = saved_values["social"]
+        self.strength = saved_values["strength"]
+
+        self.mood = saved_values["mood"]
+        self.energy = saved_values["energy"]
+        self.stress = saved_values["stress"]
+
+        self.calculate_multipliers()
+        self.update_health()
 
 
     # ---------- Actions completements ----------
 
-    def action_task(self, task, additional_option = []):
-        final_stats = {
-            "experience": 0,
-            "creativity": 0,
-            "intelligence": 0,
-            "social": 0,
-            "strength": 0,
-            "mood": 0,
-            "energy": 0,
-            "stress": 0
-        }
+    def action_task(self, task, additional_option=None):
+        final_stats = empty_stats()
 
         if isinstance(task, ActionTask):
             for stat in task.stats.keys():
@@ -97,18 +97,9 @@ class Player:
         return final_stats
 
 
-    def amount_task(self, task, amount, additional_option = []):
-        final_stats = {
-            "experience": 0,
-            "creativity": 0,
-            "intelligence": 0,
-            "social": 0,
-            "strength": 0,
-            "mood": 0,
-            "energy": 0,
-            "stress": 0
-        }
-    
+    def amount_task(self, task, amount, additional_option=None):
+        final_stats = empty_stats()
+
         if isinstance(task, AmountTask):
             if task.amount_input_mode == "free":
                 key = list(task.amount_inputs_multipliers.keys())[0]
@@ -135,17 +126,8 @@ class Player:
         return final_stats
 
 
-    def time_task(self, task, time: str, additional_option = []):
-        final_stats = {
-            "experience": 0,
-            "creativity": 0,
-            "intelligence": 0,
-            "social": 0,
-            "strength": 0,
-            "mood": 0,
-            "energy": 0,
-            "stress": 0
-        }
+    def time_task(self, task, time: str, additional_option=None):
+        final_stats = empty_stats()
 
         if isinstance(task, TimeTask):
             if task.time_input == "free":
@@ -184,11 +166,9 @@ class Player:
             self.complete_new_stats(goal.goal.stats)
             goal.goal.already_completed = True
             return goal.goal.stats
-        else:
-            return False
-            
+        return False
 
-        
+
     # ---------- Calculations ----------
 
     def complete_new_stats(self, stats):
