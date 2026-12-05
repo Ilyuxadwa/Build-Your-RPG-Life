@@ -755,7 +755,8 @@ def tasks_navigation_ui(app):
         app.navigate("task_page" if isinstance(node[key], Task) else "tasks_navigation_page")
 
     def make_button(key, width):
-        label = tools.secondary_text(app, key.capitalize(), 22, bold=True, max_lines=1, overflow=ft.TextOverflow.ELLIPSIS)
+        title = node[key].title if isinstance(node[key], Task) else key.capitalize()
+        label = tools.secondary_text(app, title, 22, bold=True, max_lines=1, overflow=ft.TextOverflow.ELLIPSIS)
         icon_key = f"{key}-task" if isinstance(node[key], Task) else key
         if icon_key in utils.ICONS:
             content = app.alignment("ccenter", ft.Icon(utils.icon(icon_key), color=app.theme.secondary, size=tools.adapt_height(app, 12)), label,
