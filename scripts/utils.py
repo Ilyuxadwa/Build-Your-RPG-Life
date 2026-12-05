@@ -29,6 +29,8 @@ STAT_KEYS = ["creativity", "intelligence", "social", "strength", "mood", "energy
 WEIGHT_MIN = 20.0
 WEIGHT_MAX = 300.0
 
+CUSTOM_DAYS_MAX = 365
+
 
 
 # ---------- Config lookups ----------
@@ -149,6 +151,31 @@ def weight_error(value):
 
 
 
+# ---------- Goal input checks ----------
+
+def amount_error(value):
+    value = (value or "").strip()
+    if not value.isdigit() or int(value) <= 0:
+        return "Enter a whole number above 0"
+    return ""
+
+
+def duration_error(value):
+    try:
+        seconds = parse_time_string((value or "").strip()).total_seconds()
+    except ValueError:
+        return "Enter a time like 00:30:00"
+    return "" if seconds > 0 else "Enter a time above 00:00:00"
+
+
+def days_error(value):
+    value = (value or "").strip()
+    if not value.isdigit() or not 1 <= int(value) <= CUSTOM_DAYS_MAX:
+        return f"Enter from 1 to {CUSTOM_DAYS_MAX} days"
+    return ""
+
+
+
 # ---------- Time helpers ----------
 
 def to_seconds(time_str):
@@ -184,6 +211,12 @@ def format_time_left_hours(finish_time):
 def parse_time_string(duration):
     h, m, s = (int(x) for x in duration.split(":"))
     return timedelta(hours=h, minutes=m, seconds=s)
+
+
+def format_duration(duration):
+    hours, remainder = divmod(int(duration.total_seconds()), 3600)
+    minutes, seconds = divmod(remainder, 60)
+    return f"{hours:02d}:{minutes:02d}:{seconds:02d}"
 
 
 def add_time(current_time, max_time, step):

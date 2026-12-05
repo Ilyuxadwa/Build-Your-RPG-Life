@@ -150,21 +150,22 @@ def complete_goal(app, period_goal, value=""):
     return result
 
 
+def free_periods(template):
+    taken = {goals.period_name(period_goal) for period_goal in user_goals() if period_goal.goal.title == template.title}
+    return [period for period in goals.PERIODS if template.available_periods.get(period) and period not in taken]
+
+
 def set_goal_target(goal, target):
     if target is None:
         return
     if isinstance(goal, AmountGoal):
-        goal.target_amount = target
+        goal.target_amount = int(target)
     elif isinstance(goal, TimeGoal) and goal.user_defined_target:
         goal.target_duration = utils.parse_time_string(target)
+    goal.refresh_status()
 
 
-def add_goal(app, template, period, target=None, custom_finish=None):
-    if template is None or period is None:
-        return
-    if period == "custom" and custom_finish is None:
-        return
-
+def add_goal(app, template, period, target=None, days=None):
     goal = copy.deepcopy(template)
     set_goal_target(goal, target)
 
@@ -173,14 +174,14 @@ def add_goal(app, template, period, target=None, custom_finish=None):
     elif period == "weekly":
         player.weekly_goals.append(WeeklyGoal(goal=goal))
     else:
-        player.custom_goals.append(CustomGoal(goal=goal, assigned_time=datetime.now(), finish_time=custom_finish))
+        player.custom_goals.append(CustomGoal(goal=goal, assigned_time=datetime.now(), finish_time=goals.custom_finish_time(int(days))))
     app.page.run_task(save_goals, app)
 
 
-def edit_goal(app, period_goal, target=None, custom_finish=None):
+def edit_goal(app, period_goal, target=None, days=None):
     set_goal_target(period_goal.goal, target)
-    if isinstance(period_goal, CustomGoal) and custom_finish is not None:
-        period_goal.finish_time = custom_finish
+    if isinstance(period_goal, CustomGoal) and days is not None:
+        period_goal.finish_time = goals.custom_finish_time(int(days))
     app.page.run_task(save_goals, app)
 
 

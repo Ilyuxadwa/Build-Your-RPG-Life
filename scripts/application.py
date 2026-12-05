@@ -1,4 +1,3 @@
-from datetime import datetime, time
 import asyncio
 
 import flet as ft
@@ -7,12 +6,14 @@ from unified_ui import App, tools
 import info
 import main
 import utils
-from goals import ActionGoal, AmountGoal, TimeGoal, DailyGoal, WeeklyGoal, GoalStatus
+from goals import ActionGoal, AmountGoal, TimeGoal, DailyGoal, GoalStatus, period_name, days_left
 from tasks import Task, ActionTask, AmountTask, TimeTask
 
 
 
-GOAL_TARGET_STEP = 900      # seconds added or removed by the time target buttons in the goal dialog
+GOAL_TARGET_STEP = 900      # seconds added or removed by the time target buttons in the goal editor
+DEFAULT_TIME_TARGET = "00:30:00"    # time target offered for a goal whose target the user sets
+DEFAULT_CUSTOM_DAYS = 7     # duration offered for a new custom goal
 BAR_HEIGHT = 1.2            # progress bar thickness, percent of the work area height
 CONTENT_W = 86              # width of rows inside a full width card, percent of the work area width
 FORM_W = 35                 # width of the registration fields and buttons, percent of the work area width
@@ -20,6 +21,7 @@ FORM_W = 35                 # width of the registration fields and buttons, perc
 ui_state = {
     "goal_timers": [],          # (period goal, Text) on the main page, refreshed every second
     "timers_running": False,    # the refresh loop is started only once
+    "goal_draft": None,         # goal being created or edited on the goal editor page
 }
 
 
@@ -483,6 +485,8 @@ def goal_ui(app):
 
     def complete():
         value = "" if isinstance(goal, ActionGoal) else entry.value
+        if isinstance(goal, AmountGoal) and utils.amount_error(value) or isinstance(goal, TimeGoal) and utils.duration_error(value):
+            return
         if main.complete_goal(app, period_goal, value):
             app.navigate("completement_page")
         else:
@@ -493,7 +497,7 @@ def goal_ui(app):
     else:
         if isinstance(goal, AmountGoal):
             kind = "amount"
-            entry = stepper_entry(app, 0, keyboard_type=ft.KeyboardType.NUMBER, suffix=goal.unit)
+            entry = stepper_entry(app, 0, keyboard_type=ft.KeyboardType.NUMBER, suffix=goal.unit, input_filter=ft.NumbersOnlyInputFilter())
         elif isinstance(goal, TimeGoal):
             kind = "time"
             entry = stepper_entry(app, "00:00:00")
@@ -510,36 +514,23 @@ def goal_ui(app):
 
 
 def goals_config_ui(app):
-    templates = main.goal_templates()
-    state = {
-        "mode": None,           # "create" or "edit"
-        "template": None,       # goal chosen in the create dropdown, or the edited goal
-        "period_goal": None,    # edited period goal
-        "period": None,         # "daily", "weekly" or "custom" when creating
-        "target_value": None,   # amount target typed by the user
-        "target_entry": None,   # time target entry
-        "custom_finish": None,  # finish datetime of a custom goal
-    }
+    def open_editor(period_goal=None):
+        ui_state["goal_draft"] = goal_draft(period_goal)
+        app.navigate("goal_editor_page")
 
-    active_column = ft.Column(spacing=tools.adapt_height(app, 3), horizontal_alignment=ft.CrossAxisAlignment.CENTER)
-    dialog_body = ft.Column()
-    dialog = tools.dialog(app, title="Goal", content=dialog_body, font_size=14)
-
-    def goal_period_label(period_goal):
-        if isinstance(period_goal, DailyGoal):
-            return "Daily"
-        if isinstance(period_goal, WeeklyGoal):
-            return "Weekly"
-        return "Ends on " + period_goal.finish_time.strftime("%m-%d %H:%M:%S")
+    def delete_goal(period_goal):
+        main.delete_goal(app, period_goal)
+        app.navigate("goals_configuration_page")
 
     def user_goal_card(period_goal):
         goal = period_goal.goal
-        tags = [tools.pill(app, goal_period_label(period_goal), font_size=14)]
-        buttons = [text_button(app, "cancel", "Delete", font_size=18, on_click=lambda e, pg=period_goal: delete_goal(pg))]
+        tags = [tools.pill(app, period_label(period_goal), font_size=14)]
         if not isinstance(goal, ActionGoal):
-            target = f"{goal.target_amount} {goal.unit}" if isinstance(goal, AmountGoal) else str(goal.target_duration)
-            tags.append(tools.pill(app, "Target: " + target, color=app.theme.secondary, font_size=14))
-            buttons.insert(0, text_button(app, "main", "Edit", font_size=18, on_click=lambda e, pg=period_goal: open_edit_dialog(pg)))
+            tags.append(tools.pill(app, "Target: " + target_label(goal), color=app.theme.secondary, font_size=14))
+
+        buttons = [text_button(app, "cancel", "Delete", font_size=18, on_click=lambda e, pg=period_goal: delete_goal(pg))]
+        if is_editable(period_goal):
+            buttons.insert(0, text_button(app, "main", "Edit", font_size=18, on_click=lambda e, pg=period_goal: open_editor(pg)))
 
         return tools.card(app, app.alignment("rspace_between",
             left_column(app,
@@ -549,116 +540,151 @@ def goals_config_ui(app):
             app.alignment("rend", *buttons, spacing=tools.adapt_px(app, 12)),
             w=CONTENT_W), w=92)
 
-    def rebuild_active_column(push_update=True):
-        active_column.controls = [user_goal_card(period_goal) for period_goal in main.user_goals()]
-        if push_update:
-            active_column.update()
+    cards = [user_goal_card(period_goal) for period_goal in main.user_goals()]
+    if not cards:
+        cards = [tools.secondary_text(app, "You have no goals yet. Create one to start!", 20)]
 
-    def delete_goal(period_goal):
-        main.delete_goal(app, period_goal)
-        rebuild_active_column()
-
-    def select_period(period):
-        state["period"] = period
-        rebuild_dialog_body()
-
-    def select_template(title):
-        state.update(template=templates.get(title), period=None, target_value=None, target_entry=None, custom_finish=None)
-        rebuild_dialog_body()
-
-    def on_target_change(e):
-        try:
-            state["target_value"] = float(e.control.value)
-        except ValueError:
-            state["target_value"] = None
-
-    def on_custom_date_change(e):
-        state["custom_finish"] = datetime.combine(e.control.value.astimezone().date(), time.max)
-
-    def change_target_time(change):
-        entry = state["target_entry"]
-        if change > 0:
-            entry.value = utils.add_time(entry.value, "23:45:00", change)
-        else:
-            entry.value = utils.remove_time(entry.value, "00:00:00", -change)
-        entry.update()
-
-    def rebuild_dialog_body():
-        controls = []
-        goal = state["template"]
-
-        if state["mode"] == "create":
-            controls.append(tools.dropdown(app, list(templates), label="Select a goal", font_size=14,
-                                           value=goal.title if goal else None, on_select=lambda e: select_template(e.control.value)))
-
-        if goal is not None:
-            if state["mode"] == "create":
-                periods = [period for period in ("daily", "weekly", "custom") if goal.available_periods.get(period)]
-                controls.append(app.alignment("rstart", *[
-                    text_button(app, "main" if state["period"] == period else "additional", period.capitalize(), font_size=14,
-                                on_click=lambda e, p=period: select_period(p))
-                    for period in periods], w=100))
-                period = state["period"]
-            else:
-                period = type(state["period_goal"]).__name__.replace("Goal", "").lower()
-
-            if period == "custom":
-                date_picker = ft.DatePicker(on_change=on_custom_date_change)
-                controls.append(text_button(app, "main", "Pick finish date", font_size=14, on_click=lambda: app.open_dialog(date_picker)))
-
-            if isinstance(goal, AmountGoal):
-                controls.append(tools.entry(app, f"Target amount ({goal.unit})", font_size=14, value=str(goal.target_amount), on_change=on_target_change))
-
-            elif isinstance(goal, TimeGoal) and goal.user_defined_target:
-                if state["target_entry"] is None:
-                    initial = str(goal.target_duration) if goal.target_duration else "00:00:00"
-                    state["target_entry"] = tools.entry(app, w=20, font_size=14, value=initial)
-                controls.append(app.alignment("rcenter",
-                    icon_button(app, utils.icon("controls_decrease"), "cancel", lambda: change_target_time(-GOAL_TARGET_STEP), w=6),
-                    state["target_entry"],
-                    icon_button(app, utils.icon("controls_increase"), "ok", lambda: change_target_time(GOAL_TARGET_STEP), w=6)))
-
-        dialog_body.controls = controls
-        dialog.title = tools.primary_text(app, "Create goal" if state["mode"] == "create" else "Edit goal", 26, bold=True)
-        dialog.actions = [
-            text_button(app, "cancel", "Cancel", font_size=14, on_click=lambda: app.page.pop_dialog()),
-            text_button(app, "ok", "Save", font_size=14, on_click=lambda: confirm_dialog())]
-        try:
-            dialog.update()
-        except Exception:
-            pass    # the dialog is not open yet, it is drawn when opened
-
-    def open_create_dialog():
-        state.update(mode="create", template=None, period_goal=None, period=None, target_value=None, target_entry=None, custom_finish=None)
-        rebuild_dialog_body()
-        app.open_dialog(dialog)
-
-    def open_edit_dialog(period_goal):
-        state.update(mode="edit", template=period_goal.goal, period_goal=period_goal, period=None, target_value=None, target_entry=None, custom_finish=None)
-        rebuild_dialog_body()
-        app.open_dialog(dialog)
-
-    def confirm_dialog():
-        goal = state["template"]
-        if isinstance(goal, AmountGoal):
-            target = state["target_value"]
-        elif state["target_entry"] is not None:
-            target = state["target_entry"].value
-        else:
-            target = None
-
-        if state["mode"] == "create":
-            main.add_goal(app, goal, state["period"], target, state["custom_finish"])
-        else:
-            main.edit_goal(app, state["period_goal"], target, state["custom_finish"])
-        app.page.pop_dialog()
-        rebuild_active_column()
-
-    rebuild_active_column(push_update=False)
     app.add_element(page_column(app,
         back_button(app, lambda: app.navigate("main_page")),
-        active_column,
-        text_button(app, "ok", "Create goal", w=30, font_size=18, icon=ft.Icons.ADD_ROUNDED, on_click=open_create_dialog)))
+        *cards,
+        text_button(app, "ok", "Create goal", w=30, font_size=18, icon=ft.Icons.ADD_ROUNDED, on_click=lambda: open_editor())))
+
+
+def period_label(period_goal):
+    period = period_name(period_goal)
+    if period == "custom":
+        return period_goal.finish_time.strftime("Until %d %b")
+    return period.capitalize()
+
+
+def target_label(goal):
+    if isinstance(goal, AmountGoal):
+        return f"{goal.target_amount} {goal.unit}"
+    return utils.format_duration(goal.target_duration)
+
+
+def is_editable(period_goal):
+    goal = period_goal.goal
+    return (isinstance(goal, AmountGoal) or (isinstance(goal, TimeGoal) and goal.user_defined_target)
+            or period_name(period_goal) == "custom")
+
+
+def default_target(goal):
+    if isinstance(goal, AmountGoal):
+        return str(goal.target_amount)
+    if isinstance(goal, TimeGoal) and goal.user_defined_target:
+        return utils.format_duration(goal.target_duration) if goal.target_duration else DEFAULT_TIME_TARGET
+    return None
+
+
+def goal_draft(period_goal=None):
+    if period_goal is None:
+        return {"period_goal": None, "template": None, "period": None, "target": None, "days": str(DEFAULT_CUSTOM_DAYS)}
+    custom = period_name(period_goal) == "custom"
+    return {"period_goal": period_goal, "template": period_goal.goal, "period": period_name(period_goal),
+            "target": default_target(period_goal.goal), "days": str(days_left(period_goal)) if custom else None}
+
+
+def goal_draft_error(draft):
+    goal = draft["template"]
+    if goal is None:
+        return "Choose a goal"
+    if draft["period"] is None:
+        return "Choose a period"
+    if isinstance(goal, AmountGoal) and utils.amount_error(draft["target"]):
+        return "Target: " + utils.amount_error(draft["target"])
+    if isinstance(goal, TimeGoal) and goal.user_defined_target and utils.duration_error(draft["target"]):
+        return "Target: " + utils.duration_error(draft["target"])
+    if draft["period"] == "custom" and utils.days_error(draft["days"]):
+        return "Duration: " + utils.days_error(draft["days"])
+    return ""
+
+
+def goal_editor_ui(app):
+    draft = ui_state["goal_draft"]
+    editing = draft["period_goal"] is not None
+    goal = draft["template"]
+    entries = {}
+
+    def sync():
+        for key, entry in entries.items():
+            draft[key] = entry.value
+
+    def redraw():
+        sync()
+        app.navigate("goal_editor_page")
+
+    def select_template(template):
+        draft.update(template=template, period=None, target=default_target(template))
+        redraw()
+
+    def select_period(period):
+        draft["period"] = period
+        redraw()
+
+    def save():
+        sync()
+        error.value = goal_draft_error(draft)
+        if error.value:
+            error.update()
+            return
+        if editing:
+            main.edit_goal(app, draft["period_goal"], draft["target"], draft["days"])
+        else:
+            main.add_goal(app, goal, draft["period"], draft["target"], draft["days"])
+        app.navigate("goals_configuration_page")
+
+    def section(title, *controls):
+        return app.alignment("cstart", app.alignment("rstart", tools.secondary_text(app, title, 20, bold=True), w=CONTENT_W), *controls,
+                             w=100, spacing=tools.adapt_height(app, 1.5))
+
+    def choice_tile(text, selected, on_click):
+        kind = "main" if selected else "additional"
+        label = colored_text(app, text, button_colors(app, kind)[1], 20, bold=True)
+        return tile_button(app, app.alignment("ccenter", label), kind, 22.5, 10, on_click)
+
+    controls = [back_button(app, lambda: app.navigate("goals_configuration_page")),
+                app.alignment("rcenter", tools.heading(app, "Edit goal" if editing else "Create goal", 40))]
+
+    if not editing:
+        tiles = [choice_tile(template.title, goal is not None and template.title == goal.title, lambda e, t=template: select_template(t))
+                 for template in main.goal_templates().values()]
+        controls.append(section("Goal", *grid_rows(app, tiles) or [tools.secondary_text(app, "No goals available for you yet", 18)]))
+
+    if goal is not None:
+        controls.append(app.alignment("rcenter", tools.card(app, tools.secondary_text(app, goal.description, 20), w=CONTENT_W, bgcolor=app.theme.entry)))
+
+        if editing:
+            controls.append(section("Period", app.alignment("rstart", tools.pill(app, period_label(draft["period_goal"]), font_size=16), w=CONTENT_W)))
+        else:
+            periods = main.free_periods(goal)
+            buttons = [text_button(app, "main" if draft["period"] == period else "additional", period.capitalize(), font_size=18,
+                                   on_click=lambda e, p=period: select_period(p)) for period in periods]
+            controls.append(section("Period", app.alignment("rstart", *buttons, w=CONTENT_W, spacing=tools.adapt_px(app, 12)) if buttons
+                                    else tools.secondary_text(app, "This goal is already active for every period", 18)))
+
+        if isinstance(goal, AmountGoal):
+            target_entry = entries["target"] = stepper_entry(app, draft["target"], keyboard_type=ft.KeyboardType.NUMBER, suffix=goal.unit,
+                                                             input_filter=ft.NumbersOnlyInputFilter())
+            controls.append(section("Target", stepper_row(app, target_entry,
+                lambda: decrease_value(target_entry, "amount", goal.step, minimum=goal.step),
+                lambda: increase_value(target_entry, "amount", goal.step))))
+        elif isinstance(goal, TimeGoal) and goal.user_defined_target:
+            target_entry = entries["target"] = stepper_entry(app, draft["target"])
+            controls.append(section("Target", stepper_row(app, target_entry,
+                lambda: decrease_value(target_entry, "time", GOAL_TARGET_STEP, minimum="00:15:00"),
+                lambda: increase_value(target_entry, "time", GOAL_TARGET_STEP, maximum="23:45:00"))))
+
+        if draft["period"] == "custom":
+            days_entry = entries["days"] = stepper_entry(app, draft["days"], keyboard_type=ft.KeyboardType.NUMBER, suffix="days",
+                                                         input_filter=ft.NumbersOnlyInputFilter())
+            controls.append(section("Duration", stepper_row(app, days_entry,
+                lambda: decrease_value(days_entry, "amount", 1, minimum=1),
+                lambda: increase_value(days_entry, "amount", 1, maximum=utils.CUSTOM_DAYS_MAX))))
+
+    error = colored_text(app, "", app.theme.cancel_button, 18)
+    controls += [app.alignment("rcenter", error, w=100), wide_button(app, "ok", "Save", save)]
+    app.add_element(page_column(app, *controls))
 
 
 
@@ -791,6 +817,7 @@ def build():
     app.add_page("task_page", task_ui)
     app.add_page("completement_page", completement_ui)
     app.add_page("goals_configuration_page", goals_config_ui)
+    app.add_page("goal_editor_page", goal_editor_ui)
     app.add_page("goal_page", goal_ui)
     app.add_page("register_1", register_page_1_ui)
     app.add_page("register_2", register_page_2_ui)

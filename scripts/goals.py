@@ -188,6 +188,24 @@ class CustomGoal:
 
 
 
+# ---------- Period helpers ----------
+
+PERIODS = ("daily", "weekly", "custom")
+
+
+def period_name(period_goal):
+    return {DailyGoal: "daily", WeeklyGoal: "weekly", MonthlyGoal: "monthly", CustomGoal: "custom"}[type(period_goal)]
+
+
+def custom_finish_time(days):
+    return datetime.combine(date.today() + timedelta(days=days), time.max)
+
+
+def days_left(period_goal):
+    return max((period_goal.finish_time.date() - date.today()).days, 1)
+
+
+
 # ---------- Saving progress ----------
 
 def goal_progress_entry(goal):
@@ -215,6 +233,7 @@ def save_goals_progress(daily, weekly, custom):
 
 def active_goal_entry(period_goal, period_label):
     return {
+        "title": period_goal.goal.title,
         "period": period_label,
         "assigned_time": period_goal.assigned_time.isoformat(),
         "finish_time": period_goal.finish_time.isoformat(),
@@ -225,7 +244,7 @@ def save_active_goals_progress(daily, weekly, custom):
     active = {}
     for period_goals, period_label in ((daily, "daily"), (weekly, "weekly"), (custom, "custom")):
         for period_goal in period_goals:
-            active[period_goal.goal.title] = active_goal_entry(period_goal, period_label)
+            active[f"{period_label}:{period_goal.goal.title}"] = active_goal_entry(period_goal, period_label)
     return active
 
 
@@ -274,7 +293,8 @@ def load_goals_progress(active, daily, weekly, custom, action_goals, amount_goal
     weekly_goals = []
     custom_goals = []
 
-    for title, info in active.items():
+    for key, info in active.items():
+        title = info.get("title", key)     # older saves are keyed by the title alone
         template = find_in_pool(title, action_goals, amount_goals, time_goals)
         if template is None:
             continue  # system goals are handled separately below, never come from the pool
@@ -338,6 +358,11 @@ def check_and_reset_goals(player, user):
             reset_progress_fields(period_goal.goal)
             player.weekly_goals[i] = WeeklyGoal(goal=period_goal.goal)
             changed = True
+
+    running = [period_goal for period_goal in player.custom_goals if datetime.now() <= period_goal.finish_time]
+    if len(running) != len(player.custom_goals):
+        player.custom_goals[:] = running   # a custom goal is removed once its finish date passes
+        changed = True
 
     return changed
 
