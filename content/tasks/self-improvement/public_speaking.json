@@ -1,0 +1,23 @@
+{
+    "id": "public_speaking",
+    "title": "Speak in Public",
+    "description": "Give a speech or presentation in front of people.",
+    "type": "action",
+    "cooldown_type": "time",
+    "cooldown": "00:00:00",
+    "available_for": ["Schoolchild", "Student", "Worker", "Unemployed", "Alone", "With partner", "Married"],
+    "recommended_for": ["Schoolchild", "Student", "Worker"],
+    "additional_options_type": "optional",
+    "additional_options_select": "single",
+    "additional_options": {},
+    "stats": {
+        "experience": 40,
+        "creativity": 0.1,
+        "intelligence": 0.2,
+        "social": 1,
+        "strength": 0,
+        "mood": 3,
+        "energy": -5,
+        "stress": 8
+    }
+}

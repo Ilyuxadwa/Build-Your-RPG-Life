@@ -1,0 +1,7 @@
+{
+    "id": "day_without_sugar_7",
+    "task": "Spend {number} days without sugar",
+    "number": 7,
+    "message": "Sugar-Free Week",
+    "ref_task": "challenges/day_without_sugar"
+}

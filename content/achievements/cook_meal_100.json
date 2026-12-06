@@ -1,0 +1,7 @@
+{
+    "id": "cook_meal_100",
+    "task": "Cook {number} meals",
+    "number": 100,
+    "message": "Master Chef",
+    "ref_task": "hobbies/cook_meal"
+}

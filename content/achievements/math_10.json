@@ -1,0 +1,7 @@
+{
+    "id": "math_10",
+    "task": "Solve {number} math problems",
+    "number": 10,
+    "message": "Number Cruncher",
+    "ref_task": "education/solve_math_problem"
+}

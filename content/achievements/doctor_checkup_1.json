@@ -1,0 +1,7 @@
+{
+    "id": "doctor_checkup_1",
+    "task": "Visit a doctor for a check-up",
+    "number": 1,
+    "message": "Health First",
+    "ref_task": "health/doctor_checkup"
+}

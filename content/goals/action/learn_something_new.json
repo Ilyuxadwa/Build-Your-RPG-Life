@@ -1,0 +1,21 @@
+{
+    "title": "Learn Something New",
+    "description": "Learn a new fact, skill or idea and be able to explain it.",
+    "type": "action",
+    "available_for": ["Schoolchild", "Student", "Worker", "Unemployed", "Alone", "With partner", "Married"],
+    "recommended_for": ["Schoolchild", "Student", "Unemployed"],
+    "is_daily": true,
+    "is_weekly": true,
+    "is_custom": true,
+    "additional_options": {},
+    "stats": {
+        "experience": 35,
+        "creativity": 0.2,
+        "intelligence": 0.5,
+        "social": 0,
+        "strength": 0,
+        "mood": 3,
+        "energy": -3,
+        "stress": 0
+    }
+}

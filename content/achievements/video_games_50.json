@@ -1,0 +1,7 @@
+{
+    "id": "video_games_50",
+    "task": "Play video games {number} times",
+    "number": 50,
+    "message": "Gamer",
+    "ref_task": "entertainment/simple/play_video_games"
+}

@@ -1,0 +1,25 @@
+{
+    "title": "Read Pages",
+    "description": "Read the set number of pages of any book.",
+    "type": "amount",
+    "target": 30,
+    "units": "pages",
+    "input_mode": "free",
+    "step": 5,
+    "available_for": ["Schoolchild", "Student", "Worker", "Unemployed", "Alone", "With partner", "Married"],
+    "recommended_for": ["Schoolchild", "Student", "Unemployed", "Alone"],
+    "is_daily": true,
+    "is_weekly": true,
+    "is_custom": true,
+    "additional_options": {},
+    "stats": {
+        "experience": 40,
+        "creativity": 0.2,
+        "intelligence": 0.5,
+        "social": 0,
+        "strength": 0,
+        "mood": 3,
+        "energy": -3,
+        "stress": -3
+    }
+}

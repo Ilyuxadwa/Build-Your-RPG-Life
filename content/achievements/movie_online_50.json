@@ -1,0 +1,7 @@
+{
+    "id": "movie_online_50",
+    "task": "Watch {number} movies at home",
+    "number": 50,
+    "message": "Couch Critic",
+    "ref_task": "entertainment/simple/watch_movie_online"
+}

@@ -1,0 +1,7 @@
+{
+    "id": "cold_shower_30",
+    "task": "Take {number} cold showers",
+    "number": 30,
+    "message": "Ice Cold",
+    "ref_task": "challenges/cold_shower"
+}

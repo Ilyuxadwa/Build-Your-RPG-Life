@@ -1,0 +1,24 @@
+{
+    "title": "Study Session",
+    "description": "Spend focused time studying or working on your skills.",
+    "type": "time",
+    "target": "01:00:00",
+    "input_mode": "free",
+    "step": 300,
+    "available_for": ["Schoolchild", "Student", "Worker", "Unemployed", "Alone", "With partner", "Married"],
+    "recommended_for": ["Schoolchild", "Student"],
+    "is_daily": true,
+    "is_weekly": true,
+    "is_custom": true,
+    "additional_options": {},
+    "stats": {
+        "experience": 50,
+        "creativity": 0,
+        "intelligence": 0.8,
+        "social": 0,
+        "strength": 0,
+        "mood": -2,
+        "energy": -10,
+        "stress": 3
+    }
+}

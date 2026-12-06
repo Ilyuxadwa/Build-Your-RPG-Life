@@ -1,0 +1,21 @@
+{
+    "title": "No Junk Food",
+    "description": "Go without fast food, chips and sweets.",
+    "type": "action",
+    "available_for": ["Schoolchild", "Student", "Worker", "Unemployed", "Alone", "With partner", "Married"],
+    "recommended_for": ["Schoolchild", "Student", "Worker", "Unemployed", "Alone", "With partner", "Married"],
+    "is_daily": true,
+    "is_weekly": true,
+    "is_custom": true,
+    "additional_options": {},
+    "stats": {
+        "experience": 40,
+        "creativity": 0,
+        "intelligence": 0,
+        "social": 0,
+        "strength": 0.3,
+        "mood": -1,
+        "energy": 5,
+        "stress": 0
+    }
+}

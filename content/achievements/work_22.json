@@ -1,0 +1,7 @@
+{
+    "id": "work_22",
+    "task": "Go to work {number} times",
+    "number": 22,
+    "message": "Month on the Job",
+    "ref_task": "career/work"
+}

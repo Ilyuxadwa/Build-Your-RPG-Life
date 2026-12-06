@@ -1,0 +1,25 @@
+{
+    "title": "Walk Steps",
+    "description": "Reach your step count by walking during the day.",
+    "type": "amount",
+    "target": 10000,
+    "units": "steps",
+    "input_mode": "free",
+    "step": 500,
+    "available_for": ["Schoolchild", "Student", "Worker", "Unemployed", "Alone", "With partner", "Married"],
+    "recommended_for": ["Schoolchild", "Student", "Worker", "Unemployed", "Alone", "With partner", "Married"],
+    "is_daily": true,
+    "is_weekly": true,
+    "is_custom": true,
+    "additional_options": {},
+    "stats": {
+        "experience": 50,
+        "creativity": 0,
+        "intelligence": 0,
+        "social": 0,
+        "strength": 0.3,
+        "mood": 5,
+        "energy": -5,
+        "stress": -5
+    }
+}

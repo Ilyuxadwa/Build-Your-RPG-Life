@@ -1,0 +1,7 @@
+{
+    "id": "draw_picture_10",
+    "task": "Draw {number} pictures",
+    "number": 10,
+    "message": "Sketcher",
+    "ref_task": "hobbies/draw_picture"
+}

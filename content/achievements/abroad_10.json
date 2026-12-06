@@ -1,0 +1,7 @@
+{
+    "id": "abroad_10",
+    "task": "Travel abroad {number} times",
+    "number": 10,
+    "message": "Globetrotter",
+    "ref_task": "travelling/abroad"
+}

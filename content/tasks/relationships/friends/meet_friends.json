@@ -1,0 +1,56 @@
+{
+    "id": "meet_friends",
+    "title": "Meet Friends",
+    "description": "Spend some time with your friends.",
+    "type": "action",
+    "cooldown_type": "time",
+    "cooldown": "02:00:00",
+    "available_for": ["Schoolchild", "Student", "Worker", "Unemployed", "Alone", "With partner", "Married"],
+    "recommended_for": ["Schoolchild", "Student", "Worker", "Unemployed", "Alone", "With partner", "Married"],
+    "additional_options_type": "optional",
+    "additional_options_select": "single",
+    "additional_options": {
+        "cafe": {
+            "experience": 5,
+            "creativity": 0,
+            "intelligence": 0,
+            "social": 0.3,
+            "strength": 0,
+            "mood": 2,
+            "energy": 5,
+            "stress": -2
+        },
+
+        "home": {
+            "experience": 0,
+            "creativity": 0,
+            "intelligence": 0,
+            "social": 0.2,
+            "strength": 0,
+            "mood": 2,
+            "energy": 0,
+            "stress": -3
+        },
+
+        "outdoors": {
+            "experience": 5,
+            "creativity": 0,
+            "intelligence": 0,
+            "social": 0.2,
+            "strength": 0.1,
+            "mood": 3,
+            "energy": -3,
+            "stress": -3
+        }
+    },
+    "stats": {
+        "experience": 20,
+        "creativity": 0,
+        "intelligence": 0,
+        "social": 0.5,
+        "strength": 0,
+        "mood": 5,
+        "energy": -5,
+        "stress": -5
+    }
+}

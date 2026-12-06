@@ -1,0 +1,7 @@
+{
+    "id": "public_speaking_5",
+    "task": "Speak in public {number} times",
+    "number": 5,
+    "message": "Orator",
+    "ref_task": "self-improvement/public_speaking"
+}

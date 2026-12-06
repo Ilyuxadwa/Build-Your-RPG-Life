@@ -1,0 +1,7 @@
+{
+    "id": "resume_1",
+    "task": "Update your resume",
+    "number": 1,
+    "message": "Fresh Start",
+    "ref_task": "career/update_resume"
+}

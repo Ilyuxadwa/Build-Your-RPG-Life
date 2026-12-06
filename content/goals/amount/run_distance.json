@@ -1,0 +1,25 @@
+{
+    "title": "Run Distance",
+    "description": "Run the set distance, in one go or in parts.",
+    "type": "amount",
+    "target": 5000,
+    "units": "m",
+    "input_mode": "free",
+    "step": 500,
+    "available_for": ["Schoolchild", "Student", "Worker", "Unemployed", "Alone", "With partner", "Married"],
+    "recommended_for": ["Schoolchild", "Student", "Worker", "Unemployed", "Alone", "With partner", "Married"],
+    "is_daily": true,
+    "is_weekly": true,
+    "is_custom": true,
+    "additional_options": {},
+    "stats": {
+        "experience": 60,
+        "creativity": 0,
+        "intelligence": 0,
+        "social": 0,
+        "strength": 0.5,
+        "mood": 5,
+        "energy": -10,
+        "stress": -5
+    }
+}

@@ -1,0 +1,7 @@
+{
+    "id": "city_explore_20",
+    "task": "Explore your city {number} times",
+    "number": 20,
+    "message": "Local Guide",
+    "ref_task": "travelling/city_explore"
+}

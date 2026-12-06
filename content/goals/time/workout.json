@@ -1,0 +1,24 @@
+{
+    "title": "Workout",
+    "description": "Do any physical exercise for the set time.",
+    "type": "time",
+    "target": "00:30:00",
+    "input_mode": "free",
+    "step": 300,
+    "available_for": ["Schoolchild", "Student", "Worker", "Unemployed", "Alone", "With partner", "Married"],
+    "recommended_for": ["Schoolchild", "Student", "Worker", "Unemployed", "Alone", "With partner", "Married"],
+    "is_daily": true,
+    "is_weekly": true,
+    "is_custom": true,
+    "additional_options": {},
+    "stats": {
+        "experience": 50,
+        "creativity": 0,
+        "intelligence": 0,
+        "social": 0,
+        "strength": 0.5,
+        "mood": 5,
+        "energy": -10,
+        "stress": -8
+    }
+}

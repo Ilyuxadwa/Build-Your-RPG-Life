@@ -1,0 +1,7 @@
+{
+    "id": "concert_5",
+    "task": "Attend {number} concerts",
+    "number": 5,
+    "message": "Front Row",
+    "ref_task": "entertainment/simple/attend_concert"
+}

@@ -1,0 +1,7 @@
+{
+    "id": "meet_friends_10",
+    "task": "Meet your friends {number} times",
+    "number": 10,
+    "message": "Social Butterfly",
+    "ref_task": "relationships/friends/meet_friends"
+}

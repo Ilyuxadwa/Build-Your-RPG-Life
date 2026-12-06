@@ -1,0 +1,45 @@
+{
+    "id": "play_video_games",
+    "title": "Play Video Games",
+    "description": "Spend some time playing video games.",
+    "type": "action",
+    "cooldown_type": "time",
+    "cooldown": "01:00:00",
+    "available_for": ["Schoolchild", "Student", "Worker", "Unemployed", "Alone", "With partner", "Married"],
+    "recommended_for": ["Schoolchild", "Student"],
+    "additional_options_type": "optional",
+    "additional_options_select": "single",
+    "additional_options": {
+        "solo": {
+            "experience": 0,
+            "creativity": 0,
+            "intelligence": 0.1,
+            "social": 0,
+            "strength": 0,
+            "mood": 0,
+            "energy": 0,
+            "stress": 0
+        },
+
+        "multiplayer": {
+            "experience": 0,
+            "creativity": 0,
+            "intelligence": 0,
+            "social": 0.3,
+            "strength": 0,
+            "mood": 2,
+            "energy": 0,
+            "stress": 2
+        }
+    },
+    "stats": {
+        "experience": 5,
+        "creativity": 0.1,
+        "intelligence": 0.1,
+        "social": 0,
+        "strength": 0,
+        "mood": 5,
+        "energy": -3,
+        "stress": -3
+    }
+}

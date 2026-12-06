@@ -1,0 +1,7 @@
+{
+    "id": "go_to_school_30",
+    "task": "Go to school {number} times",
+    "number": 30,
+    "message": "Diligent Pupil",
+    "ref_task": "education/go_to_school"
+}

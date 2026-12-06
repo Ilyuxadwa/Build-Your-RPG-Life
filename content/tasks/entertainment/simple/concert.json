@@ -1,0 +1,23 @@
+{
+    "id": "attend_concert",
+    "title": "Attend a Concert",
+    "description": "Go to a live music concert.",
+    "type": "action",
+    "cooldown_type": "time",
+    "cooldown": "03:00:00",
+    "available_for": ["Schoolchild", "Student", "Worker", "Unemployed", "Alone", "With partner", "Married"],
+    "recommended_for": ["Student", "With partner", "Married"],
+    "additional_options_type": "optional",
+    "additional_options_select": "single",
+    "additional_options": {},
+    "stats": {
+        "experience": 30,
+        "creativity": 0.3,
+        "intelligence": 0,
+        "social": 1,
+        "strength": 0,
+        "mood": 10,
+        "energy": -10,
+        "stress": -8
+    }
+}

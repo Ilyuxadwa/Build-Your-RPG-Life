@@ -1,0 +1,7 @@
+{
+    "id": "day_without_social_media_7",
+    "task": "Spend {number} days without social media",
+    "number": 7,
+    "message": "Real Life",
+    "ref_task": "challenges/day_without_social_media"
+}

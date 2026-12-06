@@ -1,0 +1,23 @@
+{
+    "id": "pay_bills",
+    "title": "Pay Bills on Time",
+    "description": "Pay your bills before the due date.",
+    "type": "action",
+    "cooldown_type": "fixed",
+    "cooldown": "7d",
+    "available_for": ["Student", "Worker", "Unemployed", "Alone", "With partner", "Married"],
+    "recommended_for": ["Worker", "Married"],
+    "additional_options_type": "optional",
+    "additional_options_select": "single",
+    "additional_options": {},
+    "stats": {
+        "experience": 20,
+        "creativity": 0,
+        "intelligence": 0.05,
+        "social": 0,
+        "strength": 0,
+        "mood": -2,
+        "energy": 0,
+        "stress": -5
+    }
+}

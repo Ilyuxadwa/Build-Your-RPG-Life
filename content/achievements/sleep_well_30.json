@@ -1,0 +1,7 @@
+{
+    "id": "sleep_well_30",
+    "task": "Get a good night's sleep {number} times",
+    "number": 30,
+    "message": "Well Rested",
+    "ref_task": "health/sleep_well"
+}

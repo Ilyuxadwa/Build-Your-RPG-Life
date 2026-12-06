@@ -1,0 +1,24 @@
+{
+    "title": "Meditation",
+    "description": "Meditate for as long as you choose.",
+    "type": "time",
+    "target": "free",
+    "input_mode": "free",
+    "step": 60,
+    "available_for": ["Schoolchild", "Student", "Worker", "Unemployed", "Alone", "With partner", "Married"],
+    "recommended_for": ["Schoolchild", "Student", "Worker", "Unemployed", "Alone", "With partner", "Married"],
+    "is_daily": true,
+    "is_weekly": true,
+    "is_custom": true,
+    "additional_options": {},
+    "stats": {
+        "experience": 30,
+        "creativity": 0,
+        "intelligence": 0.1,
+        "social": 0,
+        "strength": 0,
+        "mood": 5,
+        "energy": 5,
+        "stress": -10
+    }
+}

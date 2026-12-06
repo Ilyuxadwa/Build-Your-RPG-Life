@@ -1,0 +1,7 @@
+{
+    "id": "meditate_30",
+    "task": "Meditate {number} times",
+    "number": 30,
+    "message": "Inner Peace",
+    "ref_task": "self-improvement/meditate"
+}

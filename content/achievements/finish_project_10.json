@@ -1,0 +1,7 @@
+{
+    "id": "finish_project_10",
+    "task": "Finish {number} work projects",
+    "number": 10,
+    "message": "Reliable Professional",
+    "ref_task": "career/finish_project"
+}

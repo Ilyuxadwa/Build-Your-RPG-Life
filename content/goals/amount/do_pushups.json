@@ -1,9 +1,9 @@
 {
-    "title": "Amf",
-    "description": "desc",
+    "title": "Do Push-ups",
+    "description": "Do the set number of push-ups, in as many sets as you need.",
     "type": "amount",
     "target": 100,
-    "units": "units",
+    "units": "reps",
     "input_mode": "free",
     "step": 10,
     "available_for": ["Schoolchild", "Student", "Worker", "Unemployed", "Alone", "With partner", "Married"],
@@ -11,25 +11,15 @@
     "is_daily": true,
     "is_weekly": true,
     "is_custom": true,
-    "additional_options": {
-        "option1": {
-            "experience": 10,
-            "creativity": 0,
-            "intelligence": 0,
-            "social": 0,
-            "strength": 0,
-            "mood": 0,
-            "energy": 0,
-            "stress": 0 }
-    },
+    "additional_options": {},
     "stats": {
-        "experience": 10,
+        "experience": 50,
         "creativity": 0,
         "intelligence": 0,
         "social": 0,
-        "strength": 0,
-        "mood": 0,
-        "energy": 0,
-        "stress": 0
+        "strength": 0.5,
+        "mood": 3,
+        "energy": -10,
+        "stress": -2
     }
 }

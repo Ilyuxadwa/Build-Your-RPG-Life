@@ -1,0 +1,21 @@
+{
+    "title": "Morning Routine",
+    "description": "Wake up on time, wash up and have breakfast before starting your day.",
+    "type": "action",
+    "available_for": ["Schoolchild", "Student", "Worker", "Unemployed", "Alone", "With partner", "Married"],
+    "recommended_for": ["Schoolchild", "Student", "Worker", "Unemployed", "Alone", "With partner", "Married"],
+    "is_daily": true,
+    "is_weekly": false,
+    "is_custom": true,
+    "additional_options": {},
+    "stats": {
+        "experience": 30,
+        "creativity": 0,
+        "intelligence": 0,
+        "social": 0,
+        "strength": 0.1,
+        "mood": 5,
+        "energy": 10,
+        "stress": -5
+    }
+}

@@ -1,0 +1,7 @@
+{
+    "id": "smoking_100",
+    "task": "Smoke {number} cigarettes... maybe it's time to quit?",
+    "number": 100,
+    "message": "Chain Smoker",
+    "ref_task": "habits/smoking"
+}

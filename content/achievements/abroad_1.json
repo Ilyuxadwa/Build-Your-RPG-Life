@@ -1,0 +1,7 @@
+{
+    "id": "abroad_1",
+    "task": "Travel abroad",
+    "number": 1,
+    "message": "Passport Stamped",
+    "ref_task": "travelling/abroad"
+}

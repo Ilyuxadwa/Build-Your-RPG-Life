@@ -1,31 +1,21 @@
 {
-    "title": "Act",
-    "description": "desc",
+    "title": "Call a Loved One",
+    "description": "Call a family member or a close friend and catch up.",
     "type": "action",
     "available_for": ["Schoolchild", "Student", "Worker", "Unemployed", "Alone", "With partner", "Married"],
     "recommended_for": ["Schoolchild", "Student", "Worker", "Unemployed", "Alone", "With partner", "Married"],
     "is_daily": true,
     "is_weekly": true,
     "is_custom": true,
-    "additional_options": {
-        "option1": {
-            "experience": 10,
-            "creativity": 0,
-            "intelligence": 0,
-            "social": 0,
-            "strength": 0,
-            "mood": 0,
-            "energy": 0,
-            "stress": 0 }
-    },
+    "additional_options": {},
     "stats": {
-        "experience": 10,
+        "experience": 25,
         "creativity": 0,
         "intelligence": 0,
-        "social": 0,
+        "social": 0.5,
         "strength": 0,
-        "mood": 0,
+        "mood": 5,
         "energy": 0,
-        "stress": 0
+        "stress": -3
     }
 }

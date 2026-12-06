@@ -1,0 +1,23 @@
+{
+    "id": "family_dinner",
+    "title": "Family Dinner",
+    "description": "Have dinner together with your family.",
+    "type": "action",
+    "cooldown_type": "fixed",
+    "cooldown": "1d",
+    "available_for": ["Schoolchild", "Student", "Worker", "Unemployed", "Alone", "With partner", "Married"],
+    "recommended_for": ["Schoolchild", "Married"],
+    "additional_options_type": "optional",
+    "additional_options_select": "single",
+    "additional_options": {},
+    "stats": {
+        "experience": 20,
+        "creativity": 0,
+        "intelligence": 0,
+        "social": 0.3,
+        "strength": 0,
+        "mood": 5,
+        "energy": 5,
+        "stress": -3
+    }
+}

@@ -1,0 +1,7 @@
+{
+    "id": "promotion_1",
+    "task": "Get promoted",
+    "number": 1,
+    "message": "Climbing the Ladder",
+    "ref_task": "career/promotion"
+}

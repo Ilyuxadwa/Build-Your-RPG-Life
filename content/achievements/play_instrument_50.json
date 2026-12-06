@@ -1,0 +1,7 @@
+{
+    "id": "play_instrument_50",
+    "task": "Practice an instrument {number} times",
+    "number": 50,
+    "message": "Musician",
+    "ref_task": "hobbies/play_instrument"
+}

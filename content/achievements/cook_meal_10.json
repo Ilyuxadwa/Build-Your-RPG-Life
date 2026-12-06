@@ -1,0 +1,7 @@
+{
+    "id": "cook_meal_10",
+    "task": "Cook {number} meals",
+    "number": 10,
+    "message": "Home Cook",
+    "ref_task": "hobbies/cook_meal"
+}

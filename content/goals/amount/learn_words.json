@@ -1,0 +1,25 @@
+{
+    "title": "Learn New Words",
+    "description": "Learn new words of a foreign language.",
+    "type": "amount",
+    "target": 20,
+    "units": "words",
+    "input_mode": "free",
+    "step": 5,
+    "available_for": ["Schoolchild", "Student", "Worker", "Unemployed", "Alone", "With partner", "Married"],
+    "recommended_for": ["Schoolchild", "Student", "Unemployed", "Alone"],
+    "is_daily": true,
+    "is_weekly": true,
+    "is_custom": true,
+    "additional_options": {},
+    "stats": {
+        "experience": 40,
+        "creativity": 0,
+        "intelligence": 0.5,
+        "social": 0,
+        "strength": 0,
+        "mood": 2,
+        "energy": -3,
+        "stress": 0
+    }
+}

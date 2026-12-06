@@ -1,0 +1,25 @@
+{
+    "title": "Save Money",
+    "description": "Put aside the set amount of money.",
+    "type": "amount",
+    "target": 100,
+    "units": "$",
+    "input_mode": "free",
+    "step": 10,
+    "available_for": ["Schoolchild", "Student", "Worker", "Unemployed", "Alone", "With partner", "Married"],
+    "recommended_for": ["Worker", "With partner", "Married"],
+    "is_daily": false,
+    "is_weekly": true,
+    "is_custom": true,
+    "additional_options": {},
+    "stats": {
+        "experience": 50,
+        "creativity": 0,
+        "intelligence": 0.2,
+        "social": 0,
+        "strength": 0,
+        "mood": 5,
+        "energy": 0,
+        "stress": -5
+    }
+}

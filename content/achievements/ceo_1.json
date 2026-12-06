@@ -1,0 +1,7 @@
+{
+    "id": "ceo_1",
+    "task": "Become a CEO",
+    "number": 1,
+    "message": "The Big Boss",
+    "ref_task": "career/ceo"
+}

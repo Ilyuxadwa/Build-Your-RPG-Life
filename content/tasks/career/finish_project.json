@@ -1,0 +1,23 @@
+{
+    "id": "finish_project",
+    "title": "Finish Work Project",
+    "description": "Complete and hand in a project at work.",
+    "type": "action",
+    "cooldown_type": "fixed",
+    "cooldown": "7d",
+    "available_for": ["Worker", "Alone", "With partner", "Married"],
+    "recommended_for": ["Worker"],
+    "additional_options_type": "optional",
+    "additional_options_select": "single",
+    "additional_options": {},
+    "stats": {
+        "experience": 80,
+        "creativity": 1,
+        "intelligence": 1,
+        "social": 1,
+        "strength": 0,
+        "mood": 10,
+        "energy": -10,
+        "stress": -5
+    }
+}

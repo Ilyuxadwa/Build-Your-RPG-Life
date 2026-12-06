@@ -1,0 +1,29 @@
+{
+    "id": "swimming",
+    "title": "Swimming",
+    "description": "Swim some distance to train your whole body.",
+    "type": "amount",
+    "units": "m/m",
+    "cooldown_type": "time",
+    "cooldown": "00:00:00",
+    "available_for": ["Schoolchild", "Student", "Worker", "Unemployed", "Alone", "With partner", "Married"],
+    "recommended_for": ["Schoolchild", "Student", "Worker", "Unemployed", "Alone", "With partner", "Married"],
+    "additional_options_type": "optional",
+    "additional_options_select": "single",
+    "amount_input_mode": "free",
+    "min": 25,
+    "max": 5000,
+    "amount_inputs_multipliers": {
+        "50": {
+            "experience": 8,
+            "creativity": 0,
+            "intelligence": 0,
+            "social": 0,
+            "strength": 0.06,
+            "mood": 0.1,
+            "energy": -2,
+            "stress": -0.05
+        }
+    },
+    "additional_options": {}
+}

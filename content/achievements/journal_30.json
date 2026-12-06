@@ -1,0 +1,7 @@
+{
+    "id": "journal_30",
+    "task": "Write in your journal {number} times",
+    "number": 30,
+    "message": "Chronicler",
+    "ref_task": "self-improvement/journal"
+}

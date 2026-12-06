@@ -1,0 +1,7 @@
+{
+    "id": "job_interview_10",
+    "task": "Attend {number} job interviews",
+    "number": 10,
+    "message": "Never Give Up",
+    "ref_task": "career/job_interview"
+}

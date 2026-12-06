@@ -1,0 +1,7 @@
+{
+    "id": "cinema_10",
+    "task": "Watch {number} movies at the cinema",
+    "number": 10,
+    "message": "Cinephile",
+    "ref_task": "entertainment/simple/watch_movie_cinema"
+}

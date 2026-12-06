@@ -1,0 +1,7 @@
+{
+    "id": "make_bed_30",
+    "task": "Make your bed {number} times",
+    "number": 30,
+    "message": "Neat Freak",
+    "ref_task": "habits/make_bed"
+}

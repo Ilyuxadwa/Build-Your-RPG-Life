@@ -1,0 +1,34 @@
+{
+    "id": "online_lesson",
+    "title": "Take an Online Lesson",
+    "description": "Complete a lesson of an online course.",
+    "type": "action",
+    "cooldown_type": "time",
+    "cooldown": "00:30:00",
+    "available_for": ["Schoolchild", "Student", "Worker", "Unemployed", "Alone", "With partner", "Married"],
+    "recommended_for": ["Student", "Worker", "Unemployed"],
+    "additional_options_type": "optional",
+    "additional_options_select": "single",
+    "additional_options": {
+        "With homework": {
+            "experience": 15,
+            "creativity": 0,
+            "intelligence": 0.3,
+            "social": 0,
+            "strength": 0,
+            "mood": 0,
+            "energy": -3,
+            "stress": 2
+        }
+    },
+    "stats": {
+        "experience": 25,
+        "creativity": 0,
+        "intelligence": 0.5,
+        "social": 0,
+        "strength": 0,
+        "mood": 1,
+        "energy": -5,
+        "stress": 2
+    }
+}

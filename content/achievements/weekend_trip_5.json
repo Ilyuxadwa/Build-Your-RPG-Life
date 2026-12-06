@@ -1,0 +1,7 @@
+{
+    "id": "weekend_trip_5",
+    "task": "Take {number} weekend trips",
+    "number": 5,
+    "message": "Weekend Wanderer",
+    "ref_task": "travelling/weekend_trip"
+}

@@ -1,0 +1,21 @@
+{
+    "title": "Digital Detox Evening",
+    "description": "Put away all screens for the evening.",
+    "type": "action",
+    "available_for": ["Schoolchild", "Student", "Worker", "Unemployed", "Alone", "With partner", "Married"],
+    "recommended_for": ["Schoolchild", "Student", "Worker", "Unemployed", "Alone", "With partner", "Married"],
+    "is_daily": true,
+    "is_weekly": true,
+    "is_custom": true,
+    "additional_options": {},
+    "stats": {
+        "experience": 30,
+        "creativity": 0.2,
+        "intelligence": 0,
+        "social": 0.3,
+        "strength": 0,
+        "mood": 3,
+        "energy": 5,
+        "stress": -5
+    }
+}

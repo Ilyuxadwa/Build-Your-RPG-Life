@@ -1,0 +1,56 @@
+{
+    "id": "cook_meal",
+    "title": "Cook a Meal",
+    "description": "Cook a meal from scratch.",
+    "type": "action",
+    "cooldown_type": "time",
+    "cooldown": "00:00:00",
+    "available_for": ["Schoolchild", "Student", "Worker", "Unemployed", "Alone", "With partner", "Married"],
+    "recommended_for": ["Schoolchild", "Student", "Worker", "Unemployed", "Alone", "With partner", "Married"],
+    "additional_options_type": "required",
+    "additional_options_select": "single",
+    "additional_options": {
+        "easy": {
+            "experience": 10,
+            "creativity": 0.05,
+            "intelligence": 0,
+            "social": 0,
+            "strength": 0,
+            "mood": 3,
+            "energy": -3,
+            "stress": -1
+        },
+
+        "medium": {
+            "experience": 20,
+            "creativity": 0.15,
+            "intelligence": 0.05,
+            "social": 0,
+            "strength": 0,
+            "mood": 5,
+            "energy": -5,
+            "stress": -3
+        },
+
+        "hard": {
+            "experience": 35,
+            "creativity": 0.3,
+            "intelligence": 0.1,
+            "social": 0,
+            "strength": 0,
+            "mood": 7,
+            "energy": -10,
+            "stress": -5
+        }
+    },
+    "stats": {
+        "experience": 0,
+        "creativity": 0,
+        "intelligence": 0,
+        "social": 0,
+        "strength": 0,
+        "mood": 0,
+        "energy": 0,
+        "stress": 0
+    }
+}

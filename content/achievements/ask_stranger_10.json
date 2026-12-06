@@ -1,0 +1,7 @@
+{
+    "id": "ask_stranger_10",
+    "task": "Ask strangers for help {number} times",
+    "number": 10,
+    "message": "Ice Breaker",
+    "ref_task": "self-improvement/ask_stranger_help"
+}

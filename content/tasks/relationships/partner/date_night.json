@@ -1,0 +1,23 @@
+{
+    "id": "date_night",
+    "title": "Date Night",
+    "description": "Spend an evening with your partner.",
+    "type": "action",
+    "cooldown_type": "fixed",
+    "cooldown": "1d",
+    "available_for": ["Student", "Worker", "Unemployed", "With partner", "Married"],
+    "recommended_for": ["With partner", "Married"],
+    "additional_options_type": "optional",
+    "additional_options_select": "single",
+    "additional_options": {},
+    "stats": {
+        "experience": 30,
+        "creativity": 0.2,
+        "intelligence": 0,
+        "social": 1,
+        "strength": 0,
+        "mood": 10,
+        "energy": -5,
+        "stress": -8
+    }
+}

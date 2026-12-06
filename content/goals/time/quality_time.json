@@ -1,0 +1,24 @@
+{
+    "title": "Quality Time",
+    "description": "Spend time with your partner or family without distractions.",
+    "type": "time",
+    "target": "free",
+    "input_mode": "free",
+    "step": 900,
+    "available_for": ["Schoolchild", "Student", "Worker", "Unemployed", "Alone", "With partner", "Married"],
+    "recommended_for": ["With partner", "Married"],
+    "is_daily": true,
+    "is_weekly": true,
+    "is_custom": true,
+    "additional_options": {},
+    "stats": {
+        "experience": 40,
+        "creativity": 0,
+        "intelligence": 0,
+        "social": 0.8,
+        "strength": 0,
+        "mood": 10,
+        "energy": 0,
+        "stress": -8
+    }
+}

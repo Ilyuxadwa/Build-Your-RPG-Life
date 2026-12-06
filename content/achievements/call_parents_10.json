@@ -1,0 +1,7 @@
+{
+    "id": "call_parents_10",
+    "task": "Call your parents {number} times",
+    "number": 10,
+    "message": "Good Kid",
+    "ref_task": "relationships/family/call_parents"
+}

@@ -1,0 +1,24 @@
+{
+    "title": "Creative Time",
+    "description": "Spend time on drawing, music, writing or any other creative hobby.",
+    "type": "time",
+    "target": "free",
+    "input_mode": "free",
+    "step": 300,
+    "available_for": ["Schoolchild", "Student", "Worker", "Unemployed", "Alone", "With partner", "Married"],
+    "recommended_for": ["Schoolchild", "Student", "Worker", "Unemployed", "Alone", "With partner", "Married"],
+    "is_daily": true,
+    "is_weekly": true,
+    "is_custom": true,
+    "additional_options": {},
+    "stats": {
+        "experience": 40,
+        "creativity": 0.8,
+        "intelligence": 0,
+        "social": 0,
+        "strength": 0,
+        "mood": 5,
+        "energy": -5,
+        "stress": -5
+    }
+}

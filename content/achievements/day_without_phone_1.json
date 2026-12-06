@@ -1,0 +1,7 @@
+{
+    "id": "day_without_phone_1",
+    "task": "Spend a day without your phone",
+    "number": 1,
+    "message": "Offline",
+    "ref_task": "challenges/day_without_phone"
+}

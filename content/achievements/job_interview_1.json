@@ -1,0 +1,7 @@
+{
+    "id": "job_interview_1",
+    "task": "Attend a job interview",
+    "number": 1,
+    "message": "First Impression",
+    "ref_task": "career/job_interview"
+}

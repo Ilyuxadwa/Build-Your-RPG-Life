@@ -1,0 +1,7 @@
+{
+    "id": "wooden_model_10",
+    "task": "Make {number} wooden models",
+    "number": 10,
+    "message": "Woodworker",
+    "ref_task": "hobbies/make_wooden_model"
+}

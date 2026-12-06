@@ -1,0 +1,23 @@
+{
+    "id": "update_resume",
+    "title": "Update Your Resume",
+    "description": "Refresh your resume with recent skills and experience.",
+    "type": "action",
+    "cooldown_type": "fixed",
+    "cooldown": "7d",
+    "available_for": ["Student", "Worker", "Unemployed", "Alone", "With partner", "Married"],
+    "recommended_for": ["Student", "Unemployed"],
+    "additional_options_type": "optional",
+    "additional_options_select": "single",
+    "additional_options": {},
+    "stats": {
+        "experience": 30,
+        "creativity": 0.1,
+        "intelligence": 0.3,
+        "social": 0.2,
+        "strength": 0,
+        "mood": 2,
+        "energy": -3,
+        "stress": 2
+    }
+}

@@ -1,0 +1,7 @@
+{
+    "id": "date_night_10",
+    "task": "Have {number} date nights",
+    "number": 10,
+    "message": "Romantic",
+    "ref_task": "relationships/partner/date_night"
+}

@@ -1,0 +1,23 @@
+{
+    "id": "day_without_sugar",
+    "title": "Day Without Sugar",
+    "description": "Spend a whole day without sweets and sugary drinks.",
+    "type": "action",
+    "cooldown_type": "fixed",
+    "cooldown": "1d",
+    "available_for": ["Schoolchild", "Student", "Worker", "Unemployed", "Alone", "With partner", "Married"],
+    "recommended_for": ["Schoolchild", "Student", "Worker", "Unemployed", "Alone", "With partner", "Married"],
+    "additional_options_type": "optional",
+    "additional_options_select": "single",
+    "additional_options": {},
+    "stats": {
+        "experience": 100,
+        "creativity": 0,
+        "intelligence": 0.5,
+        "social": 0,
+        "strength": 1,
+        "mood": -2,
+        "energy": 5,
+        "stress": 2
+    }
+}

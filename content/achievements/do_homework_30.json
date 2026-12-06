@@ -1,0 +1,7 @@
+{
+    "id": "do_homework_30",
+    "task": "Do your homework {number} times",
+    "number": 30,
+    "message": "Homework Hero",
+    "ref_task": "education/do_homework"
+}

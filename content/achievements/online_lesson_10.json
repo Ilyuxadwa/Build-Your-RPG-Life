@@ -1,0 +1,7 @@
+{
+    "id": "online_lesson_10",
+    "task": "Take {number} online lessons",
+    "number": 10,
+    "message": "Eager Learner",
+    "ref_task": "education/online_lesson"
+}

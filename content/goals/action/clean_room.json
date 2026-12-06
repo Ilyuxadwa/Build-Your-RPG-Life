@@ -1,0 +1,21 @@
+{
+    "title": "Clean Your Room",
+    "description": "Tidy up and clean your room or living space.",
+    "type": "action",
+    "available_for": ["Schoolchild", "Student", "Worker", "Unemployed", "Alone", "With partner", "Married"],
+    "recommended_for": ["Schoolchild", "Student", "Alone"],
+    "is_daily": true,
+    "is_weekly": true,
+    "is_custom": true,
+    "additional_options": {},
+    "stats": {
+        "experience": 25,
+        "creativity": 0,
+        "intelligence": 0,
+        "social": 0,
+        "strength": 0.05,
+        "mood": 5,
+        "energy": -5,
+        "stress": -5
+    }
+}
