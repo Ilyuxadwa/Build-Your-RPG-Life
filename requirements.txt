@@ -1,4 +1,4 @@
 flet
 packaging
 pyperclip
-unified-ui
+unified-ui @ git+https://github.com/Ilyuxadwa/UnifiedUI.git@v1.0.0
