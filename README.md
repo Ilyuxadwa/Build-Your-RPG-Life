@@ -57,13 +57,13 @@ pip install -r requirements.txt
 This also installs [UnifiedUI](https://github.com/Ilyuxadwa/UnifiedUI) 1.0.0 from GitHub. To install it on its own:
 
 ```bash
-pip install git+https://github.com/Ilyuxadwa/UnifiedUI.git@v1.0.0
+pip install https://github.com/Ilyuxadwa/UnifiedUI/releases/download/v1.0.0/unified_ui-1.0.0-py3-none-any.whl
 ```
 
 Run it from the project root:
 
 ```bash
-python scripts/__init__.py
+python __init__.py
 ```
 
 <p align="center">
@@ -81,7 +81,7 @@ python -m venv .venv
 .venv\Scripts\activate          # Windows
 source .venv/bin/activate       # macOS / Linux
 pip install -r requirements.txt
-python scripts/__init__.py
+python __init__.py
 ```
 
 Always run the app from the project root: all paths (`config/...`, `content/...`, `assets/...`) are relative to it.
@@ -90,8 +90,8 @@ Always run the app from the project root: all paths (`config/...`, `content/...`
 
 ```
 Build-Your-RPG-Life/
+├── __init__.py                 # launcher, starts the app from scripts/
 ├── scripts/                    # all Python code
-│   ├── __init__.py             # launcher, only starts the app
 │   ├── application.py          # UI pages and dialogs
 │   ├── main.py                 # app context, player state and main logic
 │   ├── utils.py                # config loading and helpers
@@ -110,7 +110,8 @@ Build-Your-RPG-Life/
 │   ├── goals/                  # goals by type: action, amount, time
 │   ├── achievements/           # achievements
 │   └── templates/              # templates for new content
-└── assets/                     # icon
+├── assets/                     # icon
+└── pyproject.toml              # Flet build settings
 ```
 
 Dependencies go one way: `__init__.py` → `application.py` / `main.py` → feature modules → `utils.py`. Feature modules never import `main`.
