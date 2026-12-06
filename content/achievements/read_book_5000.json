@@ -1,0 +1,7 @@
+{
+    "id": "read_book_5000",
+    "task": "Read {number} pages in total",
+    "number": 5000,
+    "message": "Walking Library",
+    "ref_task": "education/read_book"
+}

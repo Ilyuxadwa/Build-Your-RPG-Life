@@ -1,6 +1,7 @@
 from datetime import date, datetime
 import copy
 
+import achievements as achievement_rules
 import content
 import goals
 import info
@@ -17,7 +18,7 @@ from user import User
 
 tasks = {}                  # category -> ... -> task id -> Task, parsed from content/tasks
 achievements = {}           # achievement id -> Achievement
-achievement_progress = {}   # achievement id -> times its task was done
+achievement_progress = {}   # achievement id -> progress of its task (times, units or minutes)
 
 action_goals = []           # goal templates available for the user's role and status
 amount_goals = []
@@ -52,7 +53,6 @@ async def start(app):
         app.navigate("register_1")
         return
 
-    # Histories are loaded first, so the user is created with the real ones
     water_history = utils.get_dict(await app.load("water_history"))
     sleep_history = utils.get_dict(await app.load("sleep_history"))
 
@@ -115,12 +115,12 @@ def complete_task(app, task, value, options):
 
     if isinstance(task, ActionTask):
         last_completed = player.action_task(task, options)
-        app.page.run_task(check_and_save_achievement, app, current_path)
     elif isinstance(task, AmountTask):
         last_completed = player.amount_task(task, value, options)
     else:
         last_completed = player.time_task(task, value, options)
 
+    app.page.run_task(check_and_save_achievement, app, current_path, achievement_rules.progress_increment(task, value))
     app.page.run_task(save_stats, app)
 
 
@@ -195,19 +195,18 @@ def delete_goal(app, period_goal):
 # ---------- Achievements ----------
 
 def achievement_list():
-    # (achievement, reached) pairs, reached ones first
     reached = [(a, True) for key, a in achievements.items() if key in player.achievements]
     unreached = [(a, False) for key, a in achievements.items() if key not in player.achievements]
     return reached + unreached
 
 
-async def check_and_save_achievement(app, task_ref):
+async def check_and_save_achievement(app, task_ref, increment=1):
     changed = False
     for achievement_id, achievement in achievements.items():
         if achievement.reference_task != task_ref or achievement_id in player.achievements:
             continue
 
-        achievement_progress[achievement_id] = achievement_progress.get(achievement_id, 0) + 1
+        achievement_progress[achievement_id] = achievement_progress.get(achievement_id, 0) + increment
         changed = True
         if achievement_progress[achievement_id] >= achievement.number:
             player.achievements.append(achievement_id)

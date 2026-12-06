@@ -1,0 +1,7 @@
+{
+    "id": "walking_50000",
+    "task": "Walk 50 km in total",
+    "number": 50000,
+    "message": "Wanderer",
+    "ref_task": "health/sports/walking"
+}

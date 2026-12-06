@@ -1,0 +1,7 @@
+{
+    "id": "save_money_1000",
+    "task": "Save ${number} in total",
+    "number": 1000,
+    "message": "Piggy Bank",
+    "ref_task": "finances/save_money"
+}

@@ -1,0 +1,7 @@
+{
+    "id": "drink_water_100",
+    "task": "Drink {number} glasses of water in total",
+    "number": 100,
+    "message": "Hydrated",
+    "ref_task": "habits/drink_water"
+}

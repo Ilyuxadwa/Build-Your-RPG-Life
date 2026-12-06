@@ -1,0 +1,7 @@
+{
+    "id": "swimming_5000",
+    "task": "Swim 5 km in total",
+    "number": 5000,
+    "message": "Dolphin",
+    "ref_task": "health/sports/swimming"
+}

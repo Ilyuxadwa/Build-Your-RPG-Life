@@ -1,0 +1,7 @@
+{
+    "id": "pullups_100",
+    "task": "Do {number} pull-ups in total",
+    "number": 100,
+    "message": "Bar Hanger",
+    "ref_task": "health/sports/pullups"
+}

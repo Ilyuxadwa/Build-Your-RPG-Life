@@ -1,0 +1,7 @@
+{
+    "id": "running_100000",
+    "task": "Run 100 km in total",
+    "number": 100000,
+    "message": "Marathoner",
+    "ref_task": "health/sports/running"
+}

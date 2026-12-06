@@ -1,0 +1,7 @@
+{
+    "id": "hiking_42000",
+    "task": "Hike 42 km in total",
+    "number": 42000,
+    "message": "Trailblazer",
+    "ref_task": "travelling/hiking"
+}

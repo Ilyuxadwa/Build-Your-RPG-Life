@@ -1,0 +1,7 @@
+{
+    "id": "deposit_10000",
+    "task": "Deposit ${number} in total",
+    "number": 10000,
+    "message": "Investor",
+    "ref_task": "finances/deposit"
+}

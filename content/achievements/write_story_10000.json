@@ -1,0 +1,7 @@
+{
+    "id": "write_story_10000",
+    "task": "Write {number} words in total",
+    "number": 10000,
+    "message": "Storyteller",
+    "ref_task": "hobbies/write_story"
+}

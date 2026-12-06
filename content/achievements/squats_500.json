@@ -1,0 +1,7 @@
+{
+    "id": "squats_500",
+    "task": "Do {number} squats in total",
+    "number": 500,
+    "message": "Leg Day",
+    "ref_task": "health/sports/squats"
+}

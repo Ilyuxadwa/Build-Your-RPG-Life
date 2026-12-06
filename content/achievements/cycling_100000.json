@@ -1,0 +1,7 @@
+{
+    "id": "cycling_100000",
+    "task": "Ride 100 km in total",
+    "number": 100000,
+    "message": "Road Rider",
+    "ref_task": "health/sports/cycling"
+}

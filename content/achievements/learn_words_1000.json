@@ -1,0 +1,7 @@
+{
+    "id": "learn_words_1000",
+    "task": "Learn {number} words in total",
+    "number": 1000,
+    "message": "Polyglot",
+    "ref_task": "education/learn_words"
+}
