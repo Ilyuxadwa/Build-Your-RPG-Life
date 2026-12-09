@@ -1,31 +1,29 @@
 <p align="center">
-  <img src="https://ilyuxadwa.github.io/Pages-Design-Assets/repositories_assets/project/byrl/banner.svg" alt="Build Your RPG Life — turn real life into a role-playing game and level up" width="100%">
+  <a><img src="https://ilyuxadwa.github.io/Pages-Design-Assets/repositories_assets/project/byrl/banner.svg" alt="Build Your RPG Life — turn real life into a role-playing game and level up" width="100%"></a>
 </p>
 
 <p align="center">
-  <img src="https://ilyuxadwa.github.io/Pages-Design-Assets/repositories_assets/section/divider.svg" alt="" width="100%">
+  <a><img src="https://ilyuxadwa.github.io/Pages-Design-Assets/repositories_assets/section/divider.svg" alt="" width="100%"></a>
 </p>
 
 <p align="center">
-  <img src="https://ilyuxadwa.github.io/Pages-Design-Assets/repositories_assets/section/about.svg" alt="About" width="100%">
+  <a><img src="https://ilyuxadwa.github.io/Pages-Design-Assets/repositories_assets/section/about.svg" alt="About" width="100%"></a>
 </p>
 
 Build Your RPG Life turns your real life into a role-playing game. Complete real tasks like going to work, doing sports or learning new words, and earn experience to level up. Every task changes your stats (health, creativity, intelligence, social, strength, mood, energy and stress), daily goals keep you going, and achievements reward your progress. Tasks and goals are picked for you based on your role, status, skills and preferences.
 
 <p align="center">
-  <img src="https://ilyuxadwa.github.io/Pages-Design-Assets/repositories_assets/project/byrl/byrl_0.jpg" alt="Build Your RPG Life" width="48%">&nbsp;&nbsp;&nbsp;
-  <img src="https://ilyuxadwa.github.io/Pages-Design-Assets/repositories_assets/project/byrl/byrl_1.jpg" alt="Real tasks, real XP" width="48%">
-  <br><br>
-  <img src="https://ilyuxadwa.github.io/Pages-Design-Assets/repositories_assets/project/byrl/byrl_2.jpg" alt="Daily goals" width="48%">&nbsp;&nbsp;&nbsp;
-  <img src="https://ilyuxadwa.github.io/Pages-Design-Assets/repositories_assets/project/byrl/byrl_3.jpg" alt="Made just for you" width="48%">
+  <a><img src="https://ilyuxadwa.github.io/Pages-Design-Assets/repositories_assets/project/byrl/byrl_1.jpg" alt="Real tasks, real XP" width="32%"></a>&nbsp;
+  <a><img src="https://ilyuxadwa.github.io/Pages-Design-Assets/repositories_assets/project/byrl/byrl_2.jpg" alt="Daily goals" width="32%"></a>&nbsp;
+  <a><img src="https://ilyuxadwa.github.io/Pages-Design-Assets/repositories_assets/project/byrl/byrl_3.jpg" alt="Made just for you" width="32%"></a>
 </p>
 
 <p align="center">
-  <img src="https://ilyuxadwa.github.io/Pages-Design-Assets/repositories_assets/section/divider.svg" alt="" width="100%">
+  <a><img src="https://ilyuxadwa.github.io/Pages-Design-Assets/repositories_assets/section/divider.svg" alt="" width="100%"></a>
 </p>
 
 <p align="center">
-  <img src="https://ilyuxadwa.github.io/Pages-Design-Assets/repositories_assets/section/features.svg" alt="Features" width="100%">
+  <a><img src="https://ilyuxadwa.github.io/Pages-Design-Assets/repositories_assets/section/features.svg" alt="Features" width="100%"></a>
 </p>
 
 - **Levels and experience** — complete tasks and goals to earn XP and level up.
@@ -35,56 +33,82 @@ Build Your RPG Life turns your real life into a role-playing game. Complete real
 - **Achievements** — rewards for completing tasks again and again.
 - **Personal setup** — your role, status, body info, activeness, skills and preferences shape what you get.
 - **Healthy tips** — BMI, daily water and sleep recommendations from your profile.
-- **Content as JSON** — every task, goal and achievement is a simple JSON file.
+- **Content as JSON** — every task, goal and achievement is a simple JSON file, easy to add or change.
+- **Windows and Android** — the same app on your PC and your phone.
 - **Unified look** — built with [UnifiedUI](https://github.com/Ilyuxadwa/UnifiedUI) and its themes.
 
 <p align="center">
-  <img src="https://ilyuxadwa.github.io/Pages-Design-Assets/repositories_assets/section/divider.svg" alt="" width="100%">
+  <a><img src="https://ilyuxadwa.github.io/Pages-Design-Assets/repositories_assets/section/divider.svg" alt="" width="100%"></a>
 </p>
 
 <p align="center">
-  <img src="https://ilyuxadwa.github.io/Pages-Design-Assets/repositories_assets/section/installation.svg" alt="Installation" width="100%">
+  <a><img src="https://ilyuxadwa.github.io/Pages-Design-Assets/repositories_assets/section/installation.svg" alt="Installation" width="100%"></a>
 </p>
 
-Requires **Python 3.14+**.
+Download the app from the **[latest release](https://github.com/Ilyuxadwa/Build-Your-RPG-Life/releases/latest)**. Nothing else needs to be installed.
+
+**Windows**
+
+1. Download `Build Your RPG Life <version>.exe` from the release's **Assets**.
+2. Run it. The app is portable: no setup, it starts right away.
+3. If Windows SmartScreen says it protected your PC, click **More info** → **Run anyway**. The app is not signed with a paid certificate, so Windows does not know it yet.
+
+**Android**
+
+1. Download `Build Your RPG Life <version>.apk` on your phone from the release's **Assets**.
+2. Open the file and tap **Install**. If Android asks, allow your browser or file manager to install unknown apps.
+
+On the first start the app asks a few questions about you (role, status, skills and preferences) to pick tasks and goals that fit you.
+
+<p align="center">
+  <a><img src="https://ilyuxadwa.github.io/Pages-Design-Assets/repositories_assets/section/divider.svg" alt="" width="100%"></a>
+</p>
+
+<p align="center">
+  <a><img src="https://ilyuxadwa.github.io/Pages-Design-Assets/repositories_assets/section/developers_guide.svg" alt="Developers Guide" width="100%"></a>
+</p>
+
+Want to add tasks, fix a bug or build a new feature? Contributions are welcome.
+
+### Setup
+
+Requires **Python 3.14+** and **Git**.
+
+1. **Fork** this repository on GitHub (the **Fork** button at the top right).
+2. Clone your fork and install the dependencies:
 
 ```bash
-git clone https://github.com/Ilyuxadwa/Build-Your-RPG-Life.git
+git clone https://github.com/<your-username>/Build-Your-RPG-Life.git
 cd Build-Your-RPG-Life
 pip install -r requirements.txt
 ```
 
-This also installs [UnifiedUI](https://github.com/Ilyuxadwa/UnifiedUI) 1.0.0 from GitHub. To install it on its own:
+This also installs [UnifiedUI](https://github.com/Ilyuxadwa/UnifiedUI) from its GitHub release.
 
-```bash
-pip install https://github.com/Ilyuxadwa/UnifiedUI/releases/download/v1.0.0/unified_ui-1.0.0-py3-none-any.whl
-```
-
-Run it from the project root:
+3. Run the app:
 
 ```bash
 python __init__.py
 ```
 
-<p align="center">
-  <img src="https://ilyuxadwa.github.io/Pages-Design-Assets/repositories_assets/section/divider.svg" alt="" width="100%">
-</p>
+### Making a change
 
-<p align="center">
-  <img src="https://ilyuxadwa.github.io/Pages-Design-Assets/repositories_assets/section/developers_guide.svg" alt="Developers Guide" width="100%">
-</p>
-
-### Setup
+1. Create a branch for your change:
 
 ```bash
-python -m venv .venv
-.venv\Scripts\activate          # Windows
-source .venv/bin/activate       # macOS / Linux
-pip install -r requirements.txt
-python __init__.py
+git checkout -b my-change
 ```
 
-Always run the app from the project root: all paths (`config/...`, `content/...`, `assets/...`) are relative to it.
+2. Make your changes and check them in the app.
+3. Commit and push them to your fork:
+
+```bash
+git add .
+git commit -m "Add swimming tasks"
+git push origin my-change
+```
+
+4. On GitHub, open a **pull request** from your branch to `main` of [Ilyuxadwa/Build-Your-RPG-Life](https://github.com/Ilyuxadwa/Build-Your-RPG-Life). Describe what you changed and why, and add a screenshot if the UI changed.
 
 ### Repository layout
 
@@ -110,11 +134,11 @@ Build-Your-RPG-Life/
 │   ├── goals/                  # goals by type: action, amount, time
 │   ├── achievements/           # achievements
 │   └── templates/              # templates for new content
-├── assets/                     # icon
-└── pyproject.toml              # Flet build settings
+├── assets/                     # app icon
+└── pyproject.toml              # project info and Flet build settings
 ```
 
-Dependencies go one way: `__init__.py` → `application.py` / `main.py` → feature modules → `utils.py`. Feature modules never import `main`.
+All paths (`config/...`, `content/...`, `assets/...`) are relative to the project root; the launcher switches to it, so `python __init__.py` works from any folder. Dependencies go one way: `__init__.py` → `application.py` / `main.py` → feature modules → `utils.py`. Feature modules never import `main`.
 
 ### Adding features
 
@@ -128,11 +152,11 @@ Dependencies go one way: `__init__.py` → `application.py` / `main.py` → feat
 All content is loaded automatically on start.
 
 <p align="center">
-  <img src="https://ilyuxadwa.github.io/Pages-Design-Assets/repositories_assets/section/divider.svg" alt="" width="100%">
+  <a><img src="https://ilyuxadwa.github.io/Pages-Design-Assets/repositories_assets/section/divider.svg" alt="" width="100%"></a>
 </p>
 
 <p align="center">
-  <img src="https://ilyuxadwa.github.io/Pages-Design-Assets/repositories_assets/section/stay_with_us.svg" alt="Stay with us" width="100%">
+  <a><img src="https://ilyuxadwa.github.io/Pages-Design-Assets/repositories_assets/section/stay_with_us.svg" alt="Stay with us" width="100%"></a>
 </p>
 
 <p align="center">
@@ -142,11 +166,11 @@ All content is loaded automatically on start.
 </p>
 
 <p align="center">
-  <img src="https://ilyuxadwa.github.io/Pages-Design-Assets/repositories_assets/section/divider.svg" alt="" width="100%">
+  <a><img src="https://ilyuxadwa.github.io/Pages-Design-Assets/repositories_assets/section/divider.svg" alt="" width="100%"></a>
 </p>
 
 <p align="center">
-  <img src="https://ilyuxadwa.github.io/Pages-Design-Assets/repositories_assets/section/license.svg" alt="License" width="100%">
+  <a><img src="https://ilyuxadwa.github.io/Pages-Design-Assets/repositories_assets/section/license.svg" alt="License" width="100%"></a>
 </p>
 
 Build Your RPG Life is released under the [MIT License](LICENSE). © 2026 Ilyuxadwa
