@@ -16,23 +16,23 @@ from user import User
 
 # ---------- App context ----------
 
-tasks = {}                  # category -> ... -> task id -> Task, parsed from content/tasks
-achievements = {}           # achievement id -> Achievement
-achievement_progress = {}   # achievement id -> progress of its task (times, units or minutes)
+tasks = {}
+achievements = {}
+achievement_progress = {}
 
-action_goals = []           # goal templates available for the user's role and status
+action_goals = []
 amount_goals = []
 time_goals = []
 
-water_history = {}          # ISO date -> ml drunk
-sleep_history = {}          # ISO date -> minutes slept
+water_history = {}
+sleep_history = {}
 
 player = None
-registration = Registration()   # filled page by page during registration
+registration = Registration()
 
-current_path = ""           # "category/.../task_id" of the open tasks node, "" is the root
-open_goal = None            # period goal shown on the goal page
-last_completed = {}         # stat -> change, shown on the completement page
+current_path = ""
+open_goal = None
+last_completed = {}
 
 
 

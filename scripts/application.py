@@ -11,22 +11,34 @@ from tasks import Task, ActionTask, AmountTask, TimeTask
 
 
 
-GOAL_TARGET_STEP = 900      # seconds added or removed by the time target buttons in the goal editor
-DEFAULT_TIME_TARGET = "00:30:00"    # time target offered for a goal whose target the user sets
-DEFAULT_CUSTOM_DAYS = 7     # duration offered for a new custom goal
-BAR_HEIGHT = 1.2            # progress bar thickness, percent of the work area height
-CONTENT_W = 86              # width of rows inside a full width card, percent of the work area width
-FORM_W = 35                 # width of the registration fields and buttons, percent of the work area width
+GOAL_TARGET_STEP = 900
+DEFAULT_TIME_TARGET = "00:30:00"
+DEFAULT_CUSTOM_DAYS = 7
+BAR_HEIGHT = 1.2
+CONTENT_W = 86
+FORM_W = 35
+COMPACT_FORM_W = 85
+GRID_COLUMNS = 4
+COMPACT_GRID_COLUMNS = 2
+GRID_GAP = 2
 
 ui_state = {
-    "goal_timers": [],          # (period goal, Text) on the main page, refreshed every second
-    "timers_running": False,    # the refresh loop is started only once
-    "goal_draft": None,         # goal being created or edited on the goal editor page
+    "goal_timers": [],
+    "timers_running": False,
+    "goal_draft": None,
 }
 
 
 
 # ---------- Shared helpers ----------
+
+def fit(app, wide, compact):
+    return compact if app.is_compact() else wide
+
+
+def form_w(app):
+    return fit(app, FORM_W, COMPACT_FORM_W)
+
 
 def button_colors(app, kind):
     return {
@@ -58,7 +70,6 @@ def set_enabled(app, button, enabled):
 
 
 def tile_button(app, content, kind, w, h, on_click):
-    # w is a percent of the work area width, h of its height
     return ft.Button(
         content=content,
         bgcolor=button_colors(app, kind)[0],
@@ -69,11 +80,10 @@ def tile_button(app, content, kind, w, h, on_click):
 
 
 def wide_button(app, kind, text, on_click):
-    return app.alignment("rcenter", text_button(app, kind, text, w=40, h=9, font_size=24, on_click=on_click), w=100)
+    return app.alignment("rcenter", text_button(app, kind, text, w=fit(app, 40, 80), h=9, font_size=24, on_click=on_click), w=100)
 
 
 def icon_button(app, icon, kind, on_click, w=None, h=None, side=None):
-    # side (pixels) overrides w and h, e.g. to match the height of a text field
     button = tools.icon_button(app, icon, kind, on_click, w=w, h=h)
     if side is not None:
         button.width = button.height = side
@@ -92,7 +102,6 @@ def colored_text(app, value, color, font_size, bold=False):
 
 
 def left_column(app, *controls, spacing=4):
-    # tools.column centers its children, text blocks in cards are left aligned
     return ft.Column(list(controls), horizontal_alignment=ft.CrossAxisAlignment.START, spacing=tools.adapt_px(app, spacing), tight=True)
 
 
@@ -100,15 +109,15 @@ def page_column(app, *controls, **kwargs):
     return app.alignment("cstart", *controls, w=100, spacing=tools.adapt_height(app, 3), **kwargs)
 
 
-def grid_rows(app, buttons, per_row=4):
-    return [app.alignment("rcenter", *buttons[i:i + per_row], w=100, spacing=tools.adapt_width(app, 2))
-            for i in range(0, len(buttons), per_row)]
+def tile_grid(app, tiles, tile_w):
+    return tools.grid(app, *tiles, columns=GRID_COLUMNS, compact_columns=COMPACT_GRID_COLUMNS,
+                      w=tile_w * GRID_COLUMNS + GRID_GAP * (GRID_COLUMNS - 1), spacing=GRID_GAP)
 
 
 def detail_header(app, on_back, title, description):
     return [
         back_button(app, on_back),
-        app.alignment("rcenter", tools.heading(app, title, 40)),
+        app.alignment("rcenter", tools.heading(app, title, 40, w=92, text_align=ft.TextAlign.CENTER)),
         app.alignment("rcenter", tools.card(app, tools.secondary_text(app, description, 20), w=80, bgcolor=app.theme.entry)),
     ]
 
@@ -117,11 +126,11 @@ def detail_header(app, on_back, title, description):
 # ---------- Steppers ----------
 
 def stepper_entry(app, value, **kwargs):
-    return tools.entry(app, w=20, font_size=22, value=str(value), text_align=ft.TextAlign.CENTER, **kwargs)
+    return tools.entry(app, w=fit(app, 20, 45), font_size=22, value=str(value), text_align=ft.TextAlign.CENTER, **kwargs)
 
 
 def stepper_row(app, entry, on_decrease, on_increase):
-    side = tools.field_height(app) * 0.85       # a one-line entry draws a bit lower than field_height, the buttons match it
+    side = tools.field_height(app) * 0.85
     return app.alignment("rcenter",
         icon_button(app, utils.icon("controls_decrease"), "cancel", on_decrease, side=side),
         entry,
@@ -155,7 +164,7 @@ def achievements_dialog(app):
             left_column(app,
                 text(app, achievement.message, 22, bold=reached),
                 tools.secondary_text(app, achievement.task.replace("{number}", str(achievement.number)), 16)),
-            w=50,
+            w=fit(app, 50, 80),
             padding=tools.adapt_px(app, 20),
             bgcolor=app.theme.entry if reached else app.theme.additional_color)
 
@@ -172,8 +181,9 @@ def achievements_dialog(app):
 # ---------- Main pages ----------
 
 def loading_ui(app):
-    app.add_element(app.alignment("rcenter", tools.primary_text(app, "Build your life today!", 80), w=100, expand=True))
-    app.add_element(app.alignment("rcenter", tools.secondary_text(app, "We are preparing everything to begin your adventure...", 18), w=100, expand=True))
+    app.add_element(app.alignment("rcenter", tools.primary_text(app, "Build your life today!", 80, w=100, text_align=ft.TextAlign.CENTER), w=100, expand=True))
+    app.add_element(app.alignment("rcenter", tools.secondary_text(app, "We are preparing everything to begin your adventure...", 18, w=100, text_align=ft.TextAlign.CENTER),
+                                  w=100, expand=True))
 
 
 def completement_ui(app):
@@ -211,34 +221,30 @@ def main_ui(app):
         level_badge,
         left_column(app,
             tools.secondary_text(app, "Level", 16, bold=True),
-            tools.progress_bar(app, w=30, h=BAR_HEIGHT, value=player.experience / required_exp),
+            tools.progress_bar(app, w=fit(app, 30, 50), h=BAR_HEIGHT, value=player.experience / required_exp),
             tools.secondary_text(app, f"{round(player.experience)}/{required_exp} exp", 14)),
         spacing=tools.adapt_px(app, 24))
 
-    health_stat = app.alignment("rend",
+    health_stat = app.alignment(fit(app, "rend", "rstart"),
         ft.Icon(utils.icon("health-stat"), color=app.theme.ok_button, size=tools.adapt_height(app, 7)),
         left_column(app,
             tools.secondary_text(app, "Health", 16, bold=True),
-            tools.progress_bar(app, w=22, h=BAR_HEIGHT, value=player.health / 100, color=app.theme.ok_button),
+            tools.progress_bar(app, w=fit(app, 22, 50), h=BAR_HEIGHT, value=player.health / 100, color=app.theme.ok_button),
             tools.secondary_text(app, f"{player.health}/100", 14)),
         spacing=tools.adapt_px(app, 16))
 
-    # both stat rows start at the left, so their columns line up
+    if app.is_compact():
+        vitals = left_column(app, level_stat, health_stat, spacing=40)
+    else:
+        vitals = app.alignment("rspace_between", level_stat, health_stat, w=CONTENT_W)
+
+    stats = ["creativity", "intelligence", "social", "strength", "energy", "mood", "stress"]
     player_card = tools.card(app,
         ft.Column([
-            app.alignment("rspace_between", level_stat, health_stat, w=CONTENT_W),
+            vitals,
             tools.divider(app, w=CONTENT_W),
-            app.alignment("rstart",
-                stat_element(app, "creativity", player.creativity),
-                stat_element(app, "intelligence", player.intelligence),
-                stat_element(app, "social", player.social),
-                stat_element(app, "strength", player.strength),
-                w=CONTENT_W, spacing=0),
-            app.alignment("rstart",
-                stat_element(app, "energy", player.energy),
-                stat_element(app, "mood", player.mood),
-                stat_element(app, "stress", player.stress),
-                w=CONTENT_W, spacing=0)],
+            tools.grid(app, *[stat_element(app, name, getattr(player, name)) for name in stats],
+                       columns=4, compact_columns=2, align="start", w=CONTENT_W)],
             spacing=tools.adapt_height(app, 3), tight=True),
         w=92)
 
@@ -248,7 +254,7 @@ def main_ui(app):
     app.add_element(page_column(app,
         app.alignment("rstart",
             ft.Icon(welcome_icon, color=app.theme.primary, size=tools.adapt_height(app, 8)),
-            tools.heading(app, welcome_text, 36),
+            tools.heading(app, welcome_text, 36, expand=True),
             w=92),
         player_card,
         tile_button(app, icon_tile_content(app, "tasks", "Proceed to tasks"), "main", 92, 16, to_tasks),
@@ -263,9 +269,7 @@ def main_ui(app):
 
 
 def stat_element(app, name, value):
-    # fixed width, so stats in different rows form columns
     return ft.Container(
-        width=tools.adapt_width(app, CONTENT_W / 4),
         content=app.alignment("rstart",
             ft.Icon(utils.icon(name + "-stat"), color=app.theme.primary, size=tools.adapt_height(app, 5)),
             tools.secondary_text(app, name.capitalize(), 16),
@@ -296,8 +300,8 @@ def goal_card(app, period_goal):
         control = colored_text(app, "Completed", app.theme.ok_button, 18, bold=True)
 
     rows = [
-        app.alignment("rspace_between", tools.heading(app, goal.title, 28), time_left, w=CONTENT_W),
-        app.alignment("rstart", tools.secondary_text(app, goal.description, 18), w=CONTENT_W),
+        app.alignment("rspace_between", tools.heading(app, goal.title, 28), time_left, w=CONTENT_W, wrap=True),
+        app.alignment("rstart", tools.secondary_text(app, goal.description, 18, w=CONTENT_W), w=CONTENT_W),
     ]
     if isinstance(goal, ActionGoal):
         rows.append(app.alignment("rend", control, w=CONTENT_W))
@@ -308,7 +312,7 @@ def goal_card(app, period_goal):
             progress_text = f"{goal.accumulated}/{goal.target_duration}"
         rows.append(app.alignment("rspace_between",
             left_column(app,
-                tools.progress_bar(app, w=50, h=BAR_HEIGHT, value=goal.progress()),
+                tools.progress_bar(app, w=fit(app, 50, 40), h=BAR_HEIGHT, value=goal.progress()),
                 tools.secondary_text(app, progress_text, 16)),
             control,
             w=CONTENT_W))
@@ -346,22 +350,22 @@ def register_page_1_ui(app):
         registration.set_personal_info(nickname.value, date_picker.value, role.value, status.value)
         app.navigate("register_2")
 
-    nickname = tools.entry(app, "Nickname", w=FORM_W, font_size=14, hint_text="How can we call you?", value=registration.name, on_change=lambda: check())
+    nickname = tools.entry(app, "Nickname", w=form_w(app), font_size=14, hint_text="How can we call you?", value=registration.name, on_change=lambda: check())
     nickname_message = tools.secondary_text(app, "", 12)
 
     date_picker = ft.DatePicker(last_date=utils.get_latest(), first_date=utils.get_earliest(), value=registration.birthday, on_change=lambda: check())
     date_message = tools.secondary_text(app, "", 12)
 
-    role = tools.dropdown(app, list(utils.get_roles()), label="Role", w=FORM_W, font_size=14, value=registration.role or None, on_select=lambda: check())
-    status = tools.dropdown(app, list(utils.get_statuses()), label="Status", w=FORM_W, font_size=14, value=registration.status or None, on_select=lambda: check())
+    role = tools.dropdown(app, list(utils.get_roles()), label="Role", w=form_w(app), font_size=14, value=registration.role or None, on_select=lambda: check())
+    status = tools.dropdown(app, list(utils.get_statuses()), label="Status", w=form_w(app), font_size=14, value=registration.status or None, on_select=lambda: check())
 
-    next_step = text_button(app, "additional", "Continue", w=FORM_W, font_size=16, icon=utils.icon("continue_1"), disabled=True, on_click=next_page)
+    next_step = text_button(app, "additional", "Continue", w=form_w(app), font_size=16, icon=utils.icon("continue_1"), disabled=True, on_click=next_page)
 
     app.add_element(app.alignment("cspace_between",
-        app.alignment("rcenter", tools.primary_text(app, "Hi! To begin using this app\nwe need to meet you!", 24, text_align=ft.TextAlign.CENTER)),
+        app.alignment("rcenter", tools.primary_text(app, "Hi! To begin using this app\nwe need to meet you!", 24, w=90, text_align=ft.TextAlign.CENTER)),
         app.alignment("rcenter", app.alignment("ccenter", nickname, nickname_message)),
         app.alignment("rcenter", app.alignment("ccenter",
-            text_button(app, "main", "Select your birthday", w=FORM_W, font_size=16, icon=utils.icon("birthday"), on_click=lambda: app.open_dialog(date_picker)),
+            text_button(app, "main", "Select your birthday", w=form_w(app), font_size=16, icon=utils.icon("birthday"), on_click=lambda: app.open_dialog(date_picker)),
             date_message)),
         app.alignment("rcenter", role),
         app.alignment("rcenter", status),
@@ -391,18 +395,18 @@ def register_page_2_ui(app):
         registration.set_body_info(height.value, weight.value, gender.value)
         app.navigate("register_3")
 
-    height_value = tools.secondary_text(app, "100 cm", 16, width=tools.adapt_width(app, 10), text_align=ft.TextAlign.END)
-    height = tools.slider(app, w=FORM_W - 10, min=100, max=200, divisions=100, value=100, label="Height", on_change=lambda: check())
-    weight = tools.entry(app, "Your weight (in kg)", w=FORM_W, font_size=14, hint_text="50.0", suffix="kg",
+    height_value = tools.secondary_text(app, "100 cm", 16, width=tools.adapt_width(app, fit(app, 10, 20)), text_align=ft.TextAlign.END)
+    height = tools.slider(app, w=form_w(app) - fit(app, 10, 20), min=100, max=200, divisions=100, value=100, label="Height", on_change=lambda: check())
+    weight = tools.entry(app, "Your weight (in kg)", w=form_w(app), font_size=14, hint_text="50.0", suffix="kg",
                          input_filter=ft.InputFilter(allow=True, regex_string=r"^[0-9.]*$", replacement_string=""),
                          keyboard_type=ft.KeyboardType.NUMBER, on_change=lambda: on_weight_change())
     weight_message = tools.secondary_text(app, "", 12)
     gender = tools.radio_group(app,
-        tools.radio(app, "Male", "male", w=10, font_size=12),
-        tools.radio(app, "Female", "female", w=10, font_size=12),
+        tools.radio(app, "Male", "male", w=fit(app, 10, 30), font_size=12),
+        tools.radio(app, "Female", "female", w=fit(app, 10, 30), font_size=12),
         on_change=lambda: check())
     gender_message = tools.secondary_text(app, "", 12)
-    next_step = text_button(app, "additional", "Continue", w=FORM_W, font_size=16, icon=utils.icon("continue_2"), disabled=True, on_click=next_page)
+    next_step = text_button(app, "additional", "Continue", w=form_w(app), font_size=16, icon=utils.icon("continue_2"), disabled=True, on_click=next_page)
 
     if registration.has_body_info():
         height.value = registration.height
@@ -410,7 +414,7 @@ def register_page_2_ui(app):
         gender.value = registration.gender
 
     app.add_element(app.alignment("cspace_between",
-        app.alignment("rcenter", tools.primary_text(app, "Nice! Now we need to get information for\nsetting up individual goals...", 24, text_align=ft.TextAlign.CENTER)),
+        app.alignment("rcenter", tools.primary_text(app, "Nice! Now we need to get information for\nsetting up individual goals...", 24, w=90, text_align=ft.TextAlign.CENTER)),
         app.alignment("rcenter", tools.primary_text(app, "Your height (in cm)", 16)),
         app.alignment("rcenter", height_value, height),
         app.alignment("rcenter", app.alignment("ccenter", weight, weight_message)),
@@ -439,7 +443,7 @@ def register_page_3_ui(app):
         buttons = [text_button(app, "additional", name, font_size=14, on_click=lambda e, n=name: toggle(e, chosen, n)) for name in names]
         gap = tools.adapt_px(app, 12)
         return tools.card(app, ft.Row(controls=buttons, wrap=True, spacing=gap, run_spacing=gap, alignment=ft.MainAxisAlignment.CENTER),
-                          w=70, padding=tools.adapt_px(app, 20))
+                          w=fit(app, 70, 92), padding=tools.adapt_px(app, 20))
 
     def check():
         activity_value.value = f"{int(activity.value)}%"
@@ -449,15 +453,15 @@ def register_page_3_ui(app):
         main.registration.set_lifestyle(int(activity.value), chosen_preferences, chosen_skills)
         app.page.run_task(main.finish_registration, app)
 
-    activity_value = tools.secondary_text(app, "0%", 16, width=tools.adapt_width(app, 10), text_align=ft.TextAlign.END)
-    activity = tools.slider(app, w=FORM_W - 10, min=0, max=100, divisions=100, value=0, label="Activity", on_change=lambda: check())
+    activity_value = tools.secondary_text(app, "0%", 16, width=tools.adapt_width(app, fit(app, 10, 20)), text_align=ft.TextAlign.END)
+    activity = tools.slider(app, w=form_w(app) - fit(app, 10, 20), min=0, max=100, divisions=100, value=0, label="Activity", on_change=lambda: check())
     terms = tools.checkbox(app, "I agree to the terms and conditions", font_size=12, on_change=lambda: check())
     data_agreement = tools.checkbox(app, "I allow to use my data", font_size=12, on_change=lambda: check())
-    next_step = text_button(app, "additional", "Finish", w=FORM_W, font_size=16, icon=utils.icon("finish"), disabled=True, on_click=next_page)
+    next_step = text_button(app, "additional", "Finish", w=form_w(app), font_size=16, icon=utils.icon("finish"), disabled=True, on_click=next_page)
 
     app.add_element(app.alignment("cspace_between",
         app.alignment("rcenter", tools.primary_text(app, "The last, but not least...\nWe also need to know more about your skills, preferences and so on...!", 24, w=90, text_align=ft.TextAlign.CENTER)),
-        app.alignment("rcenter", tools.primary_text(app, "How can you evaluate your activeness during last month?", 16)),
+        app.alignment("rcenter", tools.primary_text(app, "How can you evaluate your activeness during last month?", 16, w=90, text_align=ft.TextAlign.CENTER)),
         app.alignment("rcenter", activity_value, activity),
         app.alignment("rcenter", tools.primary_text(app, "Select your preferences (at least 3)", 16)),
         app.alignment("rcenter", choice_list(utils.get_available_preferences(), chosen_preferences)),
@@ -532,13 +536,15 @@ def goals_config_ui(app):
         if is_editable(period_goal):
             buttons.insert(0, text_button(app, "main", "Edit", font_size=18, on_click=lambda e, pg=period_goal: open_editor(pg)))
 
-        return tools.card(app, app.alignment("rspace_between",
-            left_column(app,
-                app.alignment("rstart", tools.heading(app, goal.title, 28), *tags, spacing=tools.adapt_px(app, 12)),
-                tools.secondary_text(app, goal.description, 18),
-                spacing=8),
-            app.alignment("rend", *buttons, spacing=tools.adapt_px(app, 12)),
-            w=CONTENT_W), w=92)
+        text_w = fit(app, CONTENT_W * 0.6, CONTENT_W)
+        info = left_column(app,
+            app.alignment("rstart", tools.heading(app, goal.title, 28), *tags, spacing=tools.adapt_px(app, 12), wrap=True, w=text_w),
+            tools.secondary_text(app, goal.description, 18, w=text_w),
+            spacing=8)
+        actions = app.alignment("rend", *buttons, spacing=tools.adapt_px(app, 12))
+        if app.is_compact():
+            return tools.card(app, left_column(app, info, app.alignment("rend", actions, w=CONTENT_W), spacing=16), w=92)
+        return tools.card(app, app.alignment("rspace_between", info, actions, w=CONTENT_W), w=92)
 
     cards = [user_goal_card(period_goal) for period_goal in main.user_goals()]
     if not cards:
@@ -547,7 +553,7 @@ def goals_config_ui(app):
     app.add_element(page_column(app,
         back_button(app, lambda: app.navigate("main_page")),
         *cards,
-        text_button(app, "ok", "Create goal", w=30, font_size=18, icon=ft.Icons.ADD_ROUNDED, on_click=lambda: open_editor())))
+        text_button(app, "ok", "Create goal", w=fit(app, 30, 60), font_size=18, icon=ft.Icons.ADD_ROUNDED, on_click=lambda: open_editor())))
 
 
 def period_label(period_goal):
@@ -649,7 +655,7 @@ def goal_editor_ui(app):
     if not editing:
         tiles = [choice_tile(template.title, goal is not None and template.title == goal.title, lambda e, t=template: select_template(t))
                  for template in main.goal_templates().values()]
-        controls.append(section("Goal", *grid_rows(app, tiles) or [tools.secondary_text(app, "No goals available for you yet", 18)]))
+        controls.append(section("Goal", tile_grid(app, tiles, 22.5) if tiles else tools.secondary_text(app, "No goals available for you yet", 18)))
 
     if goal is not None:
         controls.append(app.alignment("rcenter", tools.card(app, tools.secondary_text(app, goal.description, 20), w=CONTENT_W, bgcolor=app.theme.entry)))
@@ -660,7 +666,7 @@ def goal_editor_ui(app):
             periods = main.free_periods(goal)
             buttons = [text_button(app, "main" if draft["period"] == period else "additional", period.capitalize(), font_size=18,
                                    on_click=lambda e, p=period: select_period(p)) for period in periods]
-            controls.append(section("Period", app.alignment("rstart", *buttons, w=CONTENT_W, spacing=tools.adapt_px(app, 12)) if buttons
+            controls.append(section("Period", app.alignment("rstart", *buttons, w=CONTENT_W, spacing=tools.adapt_px(app, 12), wrap=True) if buttons
                                     else tools.secondary_text(app, "This goal is already active for every period", 18)))
 
         if isinstance(goal, AmountGoal):
@@ -720,7 +726,7 @@ def task_ui(app):
         for key in keys:
             content = colored_text(app, f"{key.capitalize()} {unit_for_key(key)}".strip(), app.theme.background, 24, bold=True)
             buttons.append(tile_button(app, content, "ok", 20, 14, lambda e, k=key: complete(k)))
-        return app.alignment("cstart", *grid_rows(app, buttons), w=100, spacing=tools.adapt_width(app, 2))
+        return tile_grid(app, buttons, 20)
 
     for key in task.additional_options:
         option_buttons[key] = tile_button(app, tools.secondary_text(app, key.capitalize(), 24, bold=True), "additional", 20, 14,
@@ -756,12 +762,11 @@ def task_ui(app):
     else:
         raise ValueError("Invalid task")
 
-    options = [app.alignment("cstart", *grid_rows(app, list(option_buttons.values())), w=100, spacing=tools.adapt_width(app, 2))] if option_buttons else []
+    options = [tile_grid(app, list(option_buttons.values()), 20)] if option_buttons else []
     app.add_element(page_column(app, *detail_header(app, page_back, task.title, task.description), *options, completion))
 
 
 def task_unit(task, plural):
-    # units are "singular/plural" or a single word
     forms = task.units.split("/")
     return forms[-1] if plural else forms[0]
 
@@ -780,19 +785,19 @@ def tasks_navigation_ui(app):
         main.open_node(key)
         app.navigate("task_page" if isinstance(node[key], Task) else "tasks_navigation_page")
 
-    def make_button(key, width):
+    def make_button(key):
         title = node[key].title if isinstance(node[key], Task) else key.capitalize()
         label = tools.secondary_text(app, title, 22, bold=True, max_lines=1, overflow=ft.TextOverflow.ELLIPSIS)
         icon_key = f"{key}-task" if isinstance(node[key], Task) else key
         if icon_key in utils.ICONS:
-            content = app.alignment("ccenter", ft.Icon(utils.icon(icon_key), color=app.theme.secondary, size=tools.adapt_height(app, 12)), label,
-                                    spacing=tools.adapt_px(app, 16))
+            content = app.alignment("ccenter", ft.Icon(utils.icon(icon_key), color=app.theme.secondary, size=tools.adapt_height(app, fit(app, 12, 9))),
+                                    label, spacing=tools.adapt_px(app, 16))
         else:
             content = app.alignment("ccenter", label)
-        return tile_button(app, content, "additional", width, 28, lambda e, k=key: on_tap(k))
+        return tile_button(app, content, "additional", 22.5, fit(app, 28, 20), lambda e, k=key: on_tap(k))
 
-    tiles = [make_button(key, 22.5) for key in node]
-    app.add_element(page_column(app, back_button(app, page_back), *grid_rows(app, tiles)))
+    tiles = [make_button(key) for key in node]
+    app.add_element(page_column(app, back_button(app, page_back), tile_grid(app, tiles, 22.5)))
 
 
 

@@ -294,10 +294,10 @@ def load_goals_progress(active, daily, weekly, custom, action_goals, amount_goal
     custom_goals = []
 
     for key, info in active.items():
-        title = info.get("title", key)     # older saves are keyed by the title alone
+        title = info.get("title", key)
         template = find_in_pool(title, action_goals, amount_goals, time_goals)
         if template is None:
-            continue  # system goals are handled separately below, never come from the pool
+            continue
 
         goal = copy.deepcopy(template)
         period = info["period"]
@@ -361,7 +361,7 @@ def check_and_reset_goals(player, user):
 
     running = [period_goal for period_goal in player.custom_goals if datetime.now() <= period_goal.finish_time]
     if len(running) != len(player.custom_goals):
-        player.custom_goals[:] = running   # a custom goal is removed once its finish date passes
+        player.custom_goals[:] = running
         changed = True
 
     return changed

@@ -129,7 +129,6 @@ def nickname_error(nickname):
 
 
 def clean_weight_input(value):
-    # Keeps only the first dot and one digit after it
     if value.count(".") > 1:
         first_dot = value.find(".")
         value = value[:first_dot + 1] + value[first_dot + 1:].replace(".", "")

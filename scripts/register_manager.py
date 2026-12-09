@@ -9,7 +9,7 @@ class Registration:
     # ---------- Personal info (page 1) ----------
 
     name: str = ""
-    birthday: datetime | None = None    # value picked in the date picker
+    birthday: datetime | None = None
     role: str = ""
     status: str = ""
 
@@ -23,7 +23,7 @@ class Registration:
 
     # ---------- Lifestyle (page 3) ----------
 
-    activeness: int = 0     # percent from the activity slider
+    activeness: int = 0
     preferences: list = field(default_factory=list)
     skills: list = field(default_factory=list)
 

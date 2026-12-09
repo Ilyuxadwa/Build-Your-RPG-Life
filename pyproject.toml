@@ -1,6 +1,6 @@
 [project]
 name = "build-your-rpg-life"
-version = "0.1.0"
+version = "1.0.0"
 description = "Turn real life into a role-playing game and level up"
 requires-python = ">=3.14"
 
